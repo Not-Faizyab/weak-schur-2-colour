@@ -1,0 +1,6 @@
+w2b
+__pycache__/
+*.aux
+*.log
+*.out
+fail*.txt
