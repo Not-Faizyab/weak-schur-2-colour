@@ -21,7 +21,7 @@ lemma Near.param (h : Near k s D u c σ N) :
     obtain ⟨b, hb⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ k - 2 * s - 3 by omega)
     exact Or.inr ⟨a, b, by omega, by omega⟩
 
-/-- (13) of the paper. -/
+/-- (14) of the paper. -/
 lemma Near.sigma_ge (h : Near k s D u c σ N) (hD : 0 ≤ D) (hu : 0 ≤ u)
     (hσ : 2 * σ + 2 * D = k * (k + 1) + 2 * (k * s)) : 5 * (s + u) + 4 * k - 2 ≤ 2 * σ := by
   have hs := h.s2
@@ -50,7 +50,7 @@ lemma Near.sigma_ge (h : Near k s D u c σ N) (hD : 0 ≤ D) (hu : 0 ≤ u)
       ring_nf; positivity
     nlinarith
 
-/-- The upper estimate in (15) of the paper, doubled. -/
+/-- The upper estimate in (16) of the paper, doubled. -/
 lemma Near.upper (h : Near k s D u c σ N) (hu : 0 ≤ u)
     (hσ : 2 * σ + 2 * D = k * (k + 1) + 2 * (k * s)) :
     2 * c ≤ 2 * (k - 2) * (σ - u) - (k - 1) * (k - 2) + 4 * σ - 4 * (s + u) - 4 * k + 2 := by

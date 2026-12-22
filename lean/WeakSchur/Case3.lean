@@ -119,7 +119,7 @@ section Arith
 
 variable {k s D u c σ l N p : ℤ}
 
-/-- What remains after Case 3: (9), (10) of the paper and `c > N - 2σ`. All doubled. -/
+/-- What remains after Case 3: (10), (11) of the paper and `c > N - 2σ`. All doubled. -/
 structure Near (k s D u c σ N : ℤ) : Prop where
   s2 : 2 ≤ s
   ks : 2 * s + 3 ≤ k
@@ -143,7 +143,7 @@ lemma arith_g1 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) 
     have e : 2 * (k - s - 1) * σ = (k - s - 1) * (k * (k + 1) + 2 * (k * s) - 2 * D) := by
       rw [← hσ]; ring
     nlinarith
-  -- (8) of the paper, doubled
+  -- (9) of the paper, doubled
   have h8 : 2 * N - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
       + 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k + 2 * s) - 2 := by
     rcases ht with ht | ht
@@ -182,7 +182,7 @@ lemma arith_g2 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) 
     nlinarith
   have hA : 0 ≤ (k - s - 3) * D := mul_nonneg (by linarith) hD
   have hU : 0 ≤ (k - s - 1) * (u - 1) := mul_nonneg (by linarith) (by linarith)
-  -- (7) of the paper, doubled
+  -- (8) of the paper, doubled
   have h7 : 2 * N - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
       + 2 * ((k - s - 3) * D) + 2 * ((k - s - 1) * (u - 1)) ≤ 2 * (k - 1) := by
     rcases ht with ht | ht

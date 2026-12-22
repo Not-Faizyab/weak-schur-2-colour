@@ -17,7 +17,9 @@ W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\lbrace k-1,\ \max_{0\le s\le k-1}\frac
 - **5 ≤ k ≤ 19:** W(k) = (k³ + 4k² − 5k + 2)/2. This is the lower bound of [Ahmed, Boza, Revuelta and Sanz (2023)](https://link.springer.com/article/10.1007/s11139-023-00760-y), who proved equality for k = 6 and 7.
 - **k ≥ 20:** W(k) is strictly larger than that bound, and W(k) = (9/16)k³ + (11/16)k² + O(k).
 
-**Status:** the proof is verified in Lean 4 but has not been peer reviewed. I know of no earlier proof. If you do, please open an issue.
+**More colours.** For n colours, a similar block colouring gives WS_k(n) ≥ (1 − 1/(2n))ⁿ kⁿ⁺¹ (1 + o(1)). The best constant I found in the literature is 1/2. For three colours it beats the 2023 bound from k = 24 on (checked up to k = 1000); for example WS_24(3) ≥ 201092, compared with 200354. For two colours the constant 9/16 is best possible, by the theorem.
+
+**Status:** the proofs are verified in Lean 4 but have not been peer reviewed. I know of no earlier proof. If you do, please open an issue.
 
 ## A quick example: k = 20
 
@@ -52,8 +54,9 @@ The build ends by printing the axioms used. To be sure that the right statement 
 | `mono_iff` | `Mono` means x₁ + … + x_k = y with different xᵢ in 1..N, y ≤ N, all of one colour |
 | `two_colour_weak_schur_small` | the closed form for 5 ≤ k ≤ 19 |
 | `F_large` | the closed form for k ≥ 19 |
+| `block_colouring` (in [`Colours.lean`](lean/WeakSchur/Colours.lean)) | the block colourings for any number of colours |
 
-The proof was also accepted by the independent checker [Nanoda](https://github.com/ammkrn/nanoda_lib).
+The proofs were also accepted by the independent checker [Nanoda](https://github.com/ammkrn/nanoda_lib).
 
 ## Run the other checks
 
@@ -61,7 +64,8 @@ These are extra tests. The proof does not depend on them. They need Python 3, an
 
 ```bash
 python3 lower.py              # extremal colourings, checked from the definition
-python3 check_paper.py        # every inequality in the paper, exactly, for k = 5..400
+python3 more_colours.py       # block colourings with 3 to 5 colours, and the comparison for 3 colours
+python3 check_paper.py        # the inequalities of the main proof, exactly, for k = 5..400
 python3 test_random.py 12 10  # the proof as a program, on random colourings (k = 12, 10 seconds)
 ```
 
@@ -90,4 +94,6 @@ The code, including the Lean proof, is under the [MIT licence](LICENSE). The pap
 ## References
 
 - T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, [Exact values and lower bounds on the n-color weak Schur numbers for n = 2, 3](https://link.springer.com/article/10.1007/s11139-023-00760-y), *Ramanujan J.* 62 (2023), 347–363.
+- T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, [Lower bounds and exact values of the 2-color off-diagonal generalized weak Schur numbers](https://doi.org/10.1016/j.procs.2023.08.261), *Procedia Comput. Sci.* 223 (2023), 403–405.
+- L. Boza, M. P. Revuelta, M. I. Sanz, [A general lower bound on the weak Schur number](https://doi.org/10.1016/j.endm.2018.06.024), *Electron. Notes Discrete Math.* 68 (2018), 137–142.
 - OEIS [A365190](https://oeis.org/A365190), the weak Schur numbers for 2-coloring.
