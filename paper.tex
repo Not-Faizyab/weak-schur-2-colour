@@ -24,6 +24,7 @@ The numbers $W(k)$ are the two-colour weak Schur numbers $WS_k(2)$ of \cite{ABRS
 F(k)=\frac{k(k^2+2k-1)}2+(k-1)M,\qquad M=\max\Bigl\{k-1,\ \max_{0\le s\le k-1}\frac{s(k-2-2s)}2\Bigr\}.
 \end{equation}
 \begin{theorem}\label{main} $W(k)=F(k)$ for every $k\ge5$.\end{theorem}
+The theorem and its proof have been formalised in Lean~4; see Section~6.
 Since $\frac{s(k-2-2s)}2=\frac{(k-2)^2-(k-2-4s)^2}{16}$, the inner maximum is $\frac{(k-2)^2-\varepsilon^2}{16}$, where $\varepsilon=0,1,2$ according to whether $k\equiv2\pmod4$, $k$ is odd, or $4\mid k$. This is at least $k-1$ exactly when $k\ge19$, with equality for $k=19$.
 \begin{corollary} $W(k)=\frac12(k^3+4k^2-5k+2)$ for $5\le k\le19$, and
 $W(k)=\frac12k(k^2+2k-1)+\frac1{16}(k-1)\bigl((k-2)^2-\varepsilon^2\bigr)$ for $k\ge19$.
@@ -180,15 +181,22 @@ For $s=2$ this is at least $7k-10-2(k-3)>0$. For $s\ge3$ it is, by \eqref{a}, at
 \[t=c-\s E\in[2h+2k-1,\ 2\sigma-2h-2k+1].\]
 The number of pairs $\{y,t-y\}$ with $1\le y<t-y\le\sigma-1$ is $\lfloor\frac{t-1}2\rfloor$ if $t\le\sigma$ and $\sigma-1-\lfloor\frac t2\rfloor$ if $t>\sigma$; in both cases it is at least $h+k-1$. The pairs are disjoint, so at most $h+(k-2)$ of them meet $H\cup E$. Hence some pair lies in $S\setminus E$, and $c$ is the sum of the $k$ distinct blue integers $E\cup\{y,t-y\}$. So $c$ is red. But $c=r_1+\dots+r_k\le G_s\le N$ by \eqref{c}, so $c$ is blue. This contradiction proves Theorem \ref{main}.\qed
 
-\section{Computer checks}
-The proof does not depend on a computer, but it was tested in four ways. (1) The proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a monochromatic solution, asserting each inequality on the way; it succeeded on more than three million random and near-extremal colourings for $5\le k\le30$. (2) An exhaustive search confirmed $W(k)=F(k)$ for $5\le k\le 13$. (3) The extremal colourings were checked from the definition for $5\le k\le40$. (4) The numerical inequalities were checked exactly for $5\le k\le400$.
+\section{Formal proof and computer checks}
+\emph{Lean.} Theorem \ref{main} and the closed forms of the corollary are formalised in Lean~4 (version 4.37.1) with Mathlib. The formal proof follows Sections 2--5. It has no gaps and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The main statement is
+\begin{center}\small\begin{tabular}{l}
+\texttt{theorem two\_colour\_weak\_schur \{k : Nat\} (hk : 5 <= k) :}\\
+\texttt{\ \ IsLeast \{N | forall c : Nat -> Bool, Mono k N c\} (F k)}
+\end{tabular}\end{center}
+where \texttt{Mono k N c} says that some set of $k$ positive integers has sum at most $N$ and all its elements have the same colour under $c$ as the sum. The proof was also accepted by the independent checker Nanoda.
+
+\emph{Other tests.} The proof was tested in four more ways. (1) The proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a monochromatic solution, asserting each inequality on the way; it succeeded on more than three million random and near-extremal colourings for $5\le k\le30$. (2) An exhaustive search confirmed $W(k)=F(k)$ for $5\le k\le 13$. (3) The extremal colourings were checked from the definition for $5\le k\le40$. (4) The numerical inequalities were checked exactly for $5\le k\le400$.
 
 \paragraph{Use of AI.} The theorem, proof, programs and text were produced with substantial help from the AI system Claude (Anthropic). [The author should describe their own part here and check the proof before submission.]
 
 \begin{thebibliography}{9}
 \bibitem{ABRS} T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$, \emph{Ramanujan J.} 62 (2023), 347--363.
-\bibitem{BMRS} L. Boza, J. M. Mar\'in, M. P. Revuelta, M. I. Sanz, On the $n$-color weak Rado numbers for the equation $x_1+x_2+\dots+x_k+c=x_{k+1}$. [Add journal details.]
-\bibitem{I} R. W. Irving, An extension of Schur's theorem on sum-free partitions, \emph{Acta Arith.} 25 (1973). [Check details.]
+\bibitem{BMRS} L. Boza, J. M. Mar\'in, M. P. Revuelta, M. I. Sanz, On the $n$-color weak Rado numbers for the equation $x_1+x_2+\dots+x_k+c=x_{k+1}$, \emph{Exp. Math.} 28 (2019), 194--208.
+\bibitem{I} R. W. Irving, An extension of Schur's theorem on sum-free partitions, \emph{Acta Arith.} 25 (1973), 55--64.
 \bibitem{OEIS} OEIS Foundation, Sequence A365190, \url{https://oeis.org/A365190}.
 \bibitem{Z} L. Masbatin, Schur and weak Schur numbers: state of the art, ten new lower bounds, five new templates, and new upper bounds on both, preprint, 2026, \url{https://doi.org/10.5281/zenodo.24688854}.
 \end{thebibliography}
