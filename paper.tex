@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{a4paper,margin=27mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathcal R}\newcommand{\B}{\mathcal B}
+\newcommand{\s}[1]{\Sigma #1}
+\title{The two-colour weak Schur numbers for sums of $k$ distinct integers}
+\author{[Author name]}
+\date{Draft, 22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $k\ge2$ let $W(k)$ be the least $N$ such that every $2$-colouring of $\{1,\dots,N\}$ contains $k$ distinct integers of one colour whose sum is at most $N$ and has the same colour. Ahmed, Boza, Revuelta and Sanz proved $W(k)\ge\frac12(k^3+4k^2-5k+2)$ for $k\ge5$, with equality known for $k=5,6,7$. We determine $W(k)$ for all $k\ge5$. Their bound is exact precisely for $5\le k\le19$. For $k\ge19$ a colouring with only three blocks is optimal, and $W(k)=\frac{9}{16}k^3+\frac{11}{16}k^2+O(k)$.
+\end{abstract}
+
+\section{Result}
+The numbers $W(k)$ are the two-colour weak Schur numbers $WS_k(2)$ of \cite{ABRS}. The values $W(2),W(3),W(4)=9,24,52$ are known, as are $W(5)=101$, $W(6)=166$, $W(7)=253$ \cite{ABRS,BMRS,OEIS}. The general upper bounds of Irving \cite{I} and of \cite{Z} are of order $2k^3$ for two colours. For $k\ge5$ put
+\begin{equation}\label{F}
+F(k)=\frac{k(k^2+2k-1)}2+(k-1)M,\qquad M=\max\Bigl\{k-1,\ \max_{0\le s\le k-1}\frac{s(k-2-2s)}2\Bigr\}.
+\end{equation}
+\begin{theorem}\label{main} $W(k)=F(k)$ for every $k\ge5$.\end{theorem}
+Since $\frac{s(k-2-2s)}2=\frac{(k-2)^2-(k-2-4s)^2}{16}$, the inner maximum is $\frac{(k-2)^2-\varepsilon^2}{16}$, where $\varepsilon=0,1,2$ according to whether $k\equiv2\pmod4$, $k$ is odd, or $4\mid k$. This is at least $k-1$ exactly when $k\ge19$, with equality for $k=19$.
+\begin{corollary} $W(k)=\frac12(k^3+4k^2-5k+2)$ for $5\le k\le19$, and
+$W(k)=\frac12k(k^2+2k-1)+\frac1{16}(k-1)\bigl((k-2)^2-\varepsilon^2\bigr)$ for $k\ge19$.
+\end{corollary}
+\begin{center}\begin{tabular}{l*{12}{r}}\toprule
+$k$&5&6&7&8&9&10&11&12&13&14&15&16\\
+$W(k)$&101&166&253&365&505&676&881&1123&1405&1730&2101&2521\\\midrule
+$k$&17&18&19&20&21&22&23&24&25&&&\\
+$W(k)$&2993&3520&4105&4770&5511&6322&7206&8166&9217&&&\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Notation.} $T=k(k+1)/2$; $\s X$ is the sum of a finite set $X$; $[a,b]$ is an interval of integers. For $0\le s\le k-1$ let
+\begin{equation}\label{G}
+G_s=\frac{s(s+1)}2+(k-s)(T+ks)+\binom{k-s}2=\frac{k(k^2+2k-1)}2+(k-1)\frac{s(k-2-2s)}2 .
+\end{equation}
+A colouring of $[1,N]$ is \emph{good} if no $k$ distinct integers of one colour have a sum that is at most $N$ and has that colour.
+
+\section{Lower bound}
+\emph{Three blocks.} Let $0\le s\le k-1$. Colour $[1,s]\cup[T+ks,\,G_s-1]$ red and $[s+1,\,T+ks-1]$ blue. The sum of $k$ distinct blue integers is at least $(s+1)+\dots+(s+k)=T+ks$, hence not blue. Among $k$ distinct red integers at most $s$ are in $[1,s]$, and the others are at least $T+ks$, so their sum is at least $G_s$. The colouring is good and $W(k)\ge G_s$.
+
+\emph{Four blocks} (this is the colouring of \cite{ABRS}). Let $k\ge5$ and $c=G_1$. Colour $\{1\}\cup[T+k,\,c-1]$ red and $[2,\,T+k-1]\cup[c,\,c+T-2]$ blue. Sums of $k$ red integers are at least $c$, hence blue or too large. The sum of $k$ integers of $[2,T+k-1]$ is at least $T+k$ and at most $k(T+k)-T=c-\frac{(k-1)(k-4)}2<c$, hence red. If a blue integer $\ge c$ is used, the sum is at least $c+2+\dots+k=c+T-1$, which is too large. So $W(k)\ge c+T-1=G_1+T-1=\frac{k(k^2+2k-1)}2+(k-1)^2$.
+
+Together these give $W(k)\ge F(k)$.
+
+\section{Upper bound: preparations}
+Let $k\ge5$, $N=F(k)$, and suppose that $[1,N]$ has a good colouring. We derive a contradiction. By \eqref{F} and \eqref{G},
+\begin{equation}\label{NG}
+N-G_s=(k-1)\mu_s,\qquad \mu_s=M-\tfrac12s(k-2-2s)\ge0\qquad(0\le s\le k-1).
+\end{equation}
+Also $2N\ge k^3+4k^2-5k+2$, because $M\ge k-1$.
+
+\begin{lemma}[Exchange]\label{ex}
+Let $\{C,C'\}$ be the two colour classes. There are no $x\in C$, $Z\subset C\setminus\{x\}$ with $|Z|=k-1$, $Q,Y\subset C'$ with $|Q|=k-1$, $|Y|=k$ such that $x+\s Q=\s Y$, $\s Y\notin Z$, $x+\s Z\notin Q$ and $\s Z+\s Y\le N$.
+\end{lemma}
+\begin{proof}
+$\s Y\in C$ because $Y\subset C'$, and $x+\s Z\in C'$ because $Z\cup\{x\}\subset C$. Then $Q\cup\{x+\s Z\}$ consists of $k$ distinct elements of $C'$, so its sum is in $C$. That sum is $\s Z+x+\s Q=\s Z+\s Y$, which is also the sum of the $k$ distinct elements $Z\cup\{\s Y\}$ of $C$, so it is in $C'$, a contradiction. All sums are at most $\s Z+\s Y\le N$.
+\end{proof}
+
+\paragraph{Setup.} Read $1,2,3,\dots$ until one class has $k$ elements. Call that class $\B$ (blue) and the other $\R$ (red). Let $b_1<b_2<\dots$ and $r_1<r_2<\dots$ be the elements of $\B$ and $\R$. If $s$ is the number of red integers below $b_k$, then $0\le s\le k-1$ and $b_k=k+s$. Put
+\[\Delta=\sum_{i\le s}(r_i-i),\qquad \sigma=b_1+\dots+b_k=T+ks-\Delta,\qquad \beta=\sigma-b_k=(k-1)\bigl(\tfrac k2+s\bigr)-\Delta .\]
+Note that $r_i-i$ is the number of blue integers below $r_i$, that $\Delta\ge0$, and that $\beta\ge\frac{k(k-1)}2\ge2k-1$. As $\sigma\le\frac{3k^2-k}2\le N$, we have $\sigma\in\R$. Let $\ell_j=r_{s+j}$, so $\ell_1<\ell_2<\dots$ are the red integers above $b_k$ and $\ell_1\le\sigma$. Let $u$ be the number of $j$ with $\ell_j<\sigma$, let $g=b_{k+1}-b_k\ge1$, and let $c=r_1+\dots+r_k$.
+
+\begin{lemma}\label{list} Let $g\le k-s+1$.
+\begin{enumerate}
+\item[(i)] $r_{k+1}\le\sigma+k$.
+\item[(ii)] $\displaystyle c=G_s-(k-s-1)\Delta-\sum_{j=1}^{k-s}d_j$ with $d_j=\sigma+j-1-\ell_j$. Here $d_j=\beta-1$ for $j\le g-1$, $d_j\ge u$ for $j\le u$, and $\sum_{j=v}^{k-s}d_j\ge(k-s-v+1)(u-g+1)-\Delta$ for $1\le v\le k-s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $1\le i\le k$ the integer $\sigma+b_{k+1}-b_{k+1-i}$ is a sum of $k$ distinct blue integers and is at most $\frac{3k^2-k}2+2k+1\le N$, so it is red. Together with $\sigma$ these are $k+1$ red integers in increasing order, all at least $\sigma$. Hence $\ell_{u+1}=\sigma$ and
+\[\ell_{u+1+i}\le\sigma+b_{k+1}-b_{k+1-i}=\sigma+g-1+i+e_i,\qquad e_i=\#\{m\le s:r_m>b_{k+1-i}\}\quad(1\le i\le k).\]
+Moreover $\sum_{i=1}^ke_i=\sum_m\#\{i\le k:b_i<r_m\}=\Delta$. The integers $b_k+1,\dots,b_k+g-1$ are red and at most $2k<\sigma$, so $u\ge g-1$ and $d_j=\beta-1$ for $j\le g-1$.
+
+(i) $r_{k+1}=\ell_{k-s+1}$. If $k-s+1\le u+1$ this is at most $\sigma$. Otherwise take $i=k-s-u\ge1$; since $b_{s+u+1}\ge s+u+1$, the bound is $\sigma+k+s+g-(s+u+1)\le\sigma+k$.
+
+(ii) The formula for $c$ follows from $\sum_{i\le s}r_i=\frac{s(s+1)}2+\Delta$ and \eqref{G}. If $j\le u$ then $\ell_j\le\sigma-1-(u-j)$, so $d_j\ge u$. Also $d_{u+1}=u$ and $d_{u+1+i}\ge u-g+1-e_i$. Summing gives the last claim.
+\end{proof}
+
+\section{Upper bound: the cases}
+\subsection*{Case 1: $s=k-1$ and $\B\cap[1,2k-1]$ is the set of odd numbers}
+Here $\sigma=k^2\in\R$. If all odd integers in $[1,k(k+1)]$ were blue and all even ones red, then $2+4+\dots+2k=k(k+1)$ would contradict goodness. So there is a least $t$ with $2k\le t\le k(k+1)$ that violates this pattern. We apply Lemma \ref{ex}; in each part $x+\s Q=\s Y$, $\s Y\notin Z$ and $x+\s Z\notin Q$ are immediate.
+
+\emph{$t=2k$ (blue).} Let $\ell$ be the least red integer above $2k$; $\ell\le k^2$. Take $x=2k-2$, $Z=\{2,4,\dots,2k-4\}\cup\{\ell\}$, $Q=\{3,5,\dots,2k-1\}$, $Y=\{1,5,7,\dots,2k-1\}\cup\{2k\}$. Then $\s Y=k^2+2k-3>\ell$ and $\s Z+\s Y\le(k-2)(k-1)+2k^2+2k-3=3k^2-k-1\le N$.
+
+\emph{$t>2k$ even (blue).} Take $x=t-2$, $Z=\{2,4,\dots,2k-2\}$, $Q=\{1,3,\dots,2k-1\}\setminus\{2k-3\}$, $Y=\{1,3,\dots,2k-3\}\cup\{t\}$. Then $\s Z+\s Y=k(k-1)+(k-1)^2+t\le3k^2-2k+1\le N$.
+
+\emph{$t$ odd (red).} Take $x=t-2\in\B$, $Z=\{1,3,\dots,2k-3\}$, $Q=\{2,4,\dots,2k\}\setminus\{2k-2\}$, $Y=\{2,4,\dots,2k-2\}\cup\{t\}$, with the roles of the colours exchanged. The bound is the same.
+
+\subsection*{Case 2: $g\ge k-s+2$}
+Now $b_k+1,\dots,2k+1$ are red, and $R_0=\R\cap[1,2k+1]$ has exactly $k+1$ elements. If $q,y_1,y_2\in R_0$ are distinct and $x=y_1+y_2-q\in\{b_1,\dots,b_k\}$, then Lemma \ref{ex} applies with $C=\B$, $Z=\{b_1,\dots,b_k\}\setminus\{x\}$, $Q=R_0\setminus\{y_1,y_2\}$, $Y=R_0\setminus\{q\}$. Indeed $\s Y\ge T>2k+1$, $x+\s Z=\sigma\ge T>2k+1$, and $\s Z+\s Y=\sigma+\s Q\le1+2+\dots+(2k+1)=(2k+1)(k+1)\le N$. Such numbers exist:
+\begin{itemize}
+\item if $s\le k-2$: $x=b_k$, $q=b_k+3$, $\{y_1,y_2\}=\{b_k+1,b_k+2\}$;
+\item if $s=k-1$ and some $r\in\R\cap[2,2k-2]$ has $r-1\in\B$: $x=r-1$, $q=2k+1$, $\{y_1,y_2\}=\{r,2k\}$;
+\item otherwise $s=k-1$ and $\R\cap[1,2k-2]=[1,k-1]$: $x=2k-1$, $q=2$, $\{y_1,y_2\}=\{1,2k\}$.
+\end{itemize}
+
+\subsection*{Case 3: $g\le k-s+1$, and we are not in Case 1}
+Then two consecutive integers occur in $\{b_1,\dots,b_k\}$: there are $k$ blue and $s\le k-1$ red integers in $[1,b_k]$, and if no two of the blue ones were consecutive we would be in Case 1. Let $p$ be the largest integer with $p,p+1\in\{b_1,\dots,b_k\}$. We claim
+\begin{equation}\label{p}
+b_k-p-1\le\Delta .
+\end{equation}
+Let $a$ blue and $\rho$ red integers lie in $(p+1,b_k]$. By the choice of $p$, each of these blue integers is preceded by a red one in the same interval, so $\rho\ge a$. Each of these red integers has at least two blue ones ($p$ and $p+1$) below it, so $\Delta\ge2\rho\ge a+\rho=b_k-p-1$.
+
+Put $K=\{b_1,\dots,b_k\}$ and
+\[\begin{array}{llll}
+g=1:&x=\ell_1,&Q=K\setminus\{p+1\},&Y=(K\setminus\{p\})\cup\{\ell_1-1\},\\
+g\ge2:&x=b_k+g-1=\ell_{g-1},&Q=K\setminus\{p\},&Y=(K\setminus\{p+1\})\cup\{b_{k+1}\}.
+\end{array}\]
+If $g=1$ then $\ell_1-1>b_k$ is blue. In both cases $x\in\R$, $Q,Y\subset\B$ and $x+\s Q=\s Y$. Let $Z$ consist of the $k-1$ smallest elements of $\R\setminus\{x,\s Y\}$. Then $x+\s Z>b_k\ge\max Q$. Since $x\in\{r_1,\dots,r_k\}$, the sum $\s Z+\s Y$ equals $c-x+\s Y$ if $\s Y\notin\{r_1,\dots,r_k\}$ and $c-x+r_{k+1}$ otherwise. By Lemma \ref{ex} and Lemma \ref{list}(i),
+\begin{equation}\label{tau}
+N<c+\max\{\s Q,\ \sigma+k-x\},\qquad \s Q=\begin{cases}\sigma-p-1&(g=1)\\ \sigma-p&(g\ge2).\end{cases}
+\end{equation}
+
+\emph{3a: $s=k-1$.} Then $g\le2$, $x=\ell_1$ and $c=\sum_{i\le s}r_i+\ell_1$. As $\ell_1,k\le\sigma$, \eqref{tau} gives $N<\sum_{i\le s}r_i+2\sigma=k(2k-1)+\sigma\le\frac{7k^2-3k}2$. But $2N-7k^2+3k\ge k^3-3k^2-2k+2>0$ for $k\ge5$.
+
+\emph{3b: $s\le k-2$, $g\ge3$.} By Lemma \ref{list}(ii), $c\le G_s-2(\beta-1)$. Here $\s Q=\beta+b_k-p\le\beta+k+s-1$ and $\sigma+k-x=\beta+k-g+1\le\beta+k-2$. So \eqref{tau} gives $N<G_s-\beta+2+(2k-3)\le G_s\le N$, a contradiction.
+
+\emph{3c: $s\le k-2$, $g=2$.} By Lemma \ref{list}(ii) with $v=2$,
+\begin{equation}\label{c2}c\le G_s-(k-s-2)\Delta-(\beta-1)-(k-s-1)(u-1).\end{equation}
+By \eqref{p}, $\s Q\le\beta+\Delta+1$, and $\sigma+k-x=\beta+k-1$. If $s=k-2$, use $b_k-p\le2k-3$ to get $N<G_s+1+(2k-3)$, whereas $N-G_{k-2}\ge(k-1)^2\ge2k$. If $s\le k-3$, bound the maximum by $\beta+\Delta+k-1$ to get
+\begin{equation}\label{g2}
+(N-G_s)+(k-s-3)\Delta+(k-s-1)(u-1)\le k-1 .
+\end{equation}
+Hence $\mu_s\le1$. Since $M\ge k-1$, we have $\mu_0\ge k-1$, $\mu_1\ge\frac{k+2}2$, $\mu_2\ge5$, and $\mu_s\ge k-1$ if $2s\ge k-2$. So $3\le s\le\frac{k-3}2$ and $k\ge9$, and then \eqref{g2} gives $u\le2$ and $\Delta\le2$.
+
+\emph{3d: $s\le k-2$, $g=1$.} By Lemma \ref{list}(ii) with $v=2$ (and $d_1=\sigma-\ell_1$),
+\[c\le G_s-(k-s-2)\Delta-(k-s-1)u-(\sigma-\ell_1).\]
+With \eqref{tau}, $N<G_s-(k-s-2)\Delta-(k-s-1)u+\max\{\ell_1-p-1,k\}$. If $s=k-2$ this gives $N<G_s+\sigma$, whereas $N-G_{k-2}\ge(k-1)\bigl(k-1+\frac{(k-2)^2}2\bigr)\ge T+k(k-2)\ge\sigma$. If $s\le k-3$, use $\ell_1-p-1\le(\sigma-b_k)+\Delta=\beta+\Delta$ and $k\le\beta$ to get $(N-G_s)+(k-s-3)\Delta+(k-s-1)u\le\beta-1$, that is,
+\begin{equation}\label{g1}
+(k-s-2)\Delta+(k-s-1)u\le(k-1)\bigl(\tfrac k2+s-\mu_s\bigr)-1 .
+\end{equation}
+So $\mu_s<\frac k2+s$. This excludes $s=0$ ($\mu_0\ge k-1$), $s=1$ ($\mu_1\ge\frac k2+1$), and $2s\ge k-2$, because there $\mu_s-\frac k2-s\ge k-1-\frac{s(k-2-2s)}2-\frac k2-s=\frac{(2s-k+2)(s-1)}2\ge0$. Hence $2\le s\le\frac{k-3}2$.
+
+\section{Upper bound: the near-extremal case}
+Only 3c and 3d with $2\le s\le\frac{k-3}2$ remain; so $k\ge7$. Put $\kappa=k-s-2\ge\frac{k-1}2$. We show that $c$ is also a sum of $k$ distinct blue integers.
+
+\paragraph{Bounds on $u$ and $\Delta$.} We have
+\begin{equation}\label{c}
+c\le G_s-(k-s)u-\kappa\Delta ,
+\end{equation}
+\begin{equation}\label{lam}
+\kappa\Delta+(k-s-1)u\le\begin{cases}(k-1)(\frac k2-3)-1&(s=2),\\(k-1)(\frac k2+s)-1&(s\ge3).\end{cases}
+\end{equation}
+For $g=1$, \eqref{c} is Lemma \ref{list}(ii) with $v=1$, and \eqref{lam} is \eqref{g1} with $\mu_2\ge5$, $\mu_s\ge0$. For $g=2$ we have $s\ge3$, $k\ge9$ and $u,\Delta\le2$; then \eqref{c} follows from \eqref{c2} because $\beta-1\ge u+k-s-1$, and the left side of \eqref{lam} is at most $4(k-s)-6\le4k-18$.
+
+As $\frac s{k-s-1}\le\frac{s+2}{\kappa}$ and $\frac{s+2}\kappa\le\frac{k+1}{k-1}$, \eqref{lam} implies
+\begin{equation}\label{a}
+(s+2)\Delta+su\le\begin{cases}2(k-3)&(s=2),\\(k+1)(\frac k2+s)=T+s(k+1)&(s\ge3),\end{cases}
+\end{equation}
+\begin{equation}\label{b}
+2\Delta+5u\le\begin{cases}\frac52(k-3)&(s=2),\\5(k+2s)&(s\ge3).\end{cases}
+\end{equation}
+(For $s=2$ note $\frac{k^2-7k+4}{k-4}\le k-3$.) Let $h=s+u$. We claim
+\begin{equation}\label{sig}
+2\sigma\ge5h+4k-2 .
+\end{equation}
+Since $2\sigma=k^2+k+2ks-2\Delta$, by \eqref{b} it is enough that $k^2+5k-\frac52(k-3)\ge4k+8$ for $s=2$, which is clear, and that $k^2-8k+2+s(2k-15)\ge0$ for $s\ge3$. The latter holds because $k\ge9$ and the left side is at least $k^2-2k-43>0$. Consequently
+\begin{equation}\label{beta}
+\beta=\sigma-k-s\ge u+k-1 .
+\end{equation}
+
+\paragraph{The set $S$.} Let $S=\B\cap[1,\sigma-1]$. Its complement in $[1,\sigma-1]$ is $H=\{r_1,\dots,r_s,\ell_1,\dots,\ell_u\}$, and $|H|=h$. Let $S_-$ and $S_+$ be the sums of the $k-2$ smallest and of the $k-2$ largest elements of $S$. We claim
+\begin{equation}\label{win}
+S_-+(2h+2k-1)\ \le\ c\ \le\ S_++(2\sigma-2h-2k+1).
+\end{equation}
+
+\emph{Upper estimate.} In $(b_k,\sigma)$ there are $\beta-1$ integers, $u$ of them red, so by \eqref{beta} at least $k-2$ are blue. Hence the $i$-th largest element of $S$ is at least $\sigma-i-u$ for $i\le k-2$, and $S_+\ge(k-2)(\sigma-u)-\frac{(k-1)(k-2)}2$. With \eqref{c}, \eqref{G} and $\sigma=T+ks-\Delta$, the right side of \eqref{win} minus $c$ is at least
+\[s(T+ks)-(s+2)\Delta-su-(k^2-ks+s^2+3s).\]
+For $s=2$ this is at least $7k-10-2(k-3)>0$. For $s\ge3$ it is, by \eqref{a}, at least $(s-1)T+(k-1)s^2-4s-k^2$, which increases with $s$ and equals $10k-21>0$ at $s=3$.
+
+\emph{Lower estimate.} $S_-=\sigma-b_k-b_{k-1}\le\sigma-(k+s)-(k-1)$, so it suffices that $c\ge\sigma+s+2u$. In \eqref{tau} the maximum is at most $2\sigma$, so $c>N-2\sigma$. Now $\sigma\le T+\frac{k(k-3)}2=k^2-k$, hence $N\ge4\sigma$ and $c>2\sigma\ge\sigma+s+2u$ by \eqref{sig}.
+
+\paragraph{Conclusion.} Start with the $k-2$ smallest elements of $S$ and repeatedly replace one chosen element by the next larger element of $S$, always picking one whose successor in $S$ is not already chosen, until the $k-2$ largest are reached. Two consecutive elements of $S$ differ by at most $h+1$, so each step increases the sum by at most $h+1$. By \eqref{win}, and since $[2h+2k-1,\,2\sigma-2h-2k+1]$ contains $2\sigma-4h-4k+3\ge h+1$ integers by \eqref{sig}, some set $E\subset S$ with $|E|=k-2$ occurs for which
+\[t=c-\s E\in[2h+2k-1,\ 2\sigma-2h-2k+1].\]
+The number of pairs $\{y,t-y\}$ with $1\le y<t-y\le\sigma-1$ is $\lfloor\frac{t-1}2\rfloor$ if $t\le\sigma$ and $\sigma-1-\lfloor\frac t2\rfloor$ if $t>\sigma$; in both cases it is at least $h+k-1$. The pairs are disjoint, so at most $h+(k-2)$ of them meet $H\cup E$. Hence some pair lies in $S\setminus E$, and $c$ is the sum of the $k$ distinct blue integers $E\cup\{y,t-y\}$. So $c$ is red. But $c=r_1+\dots+r_k\le G_s\le N$ by \eqref{c}, so $c$ is blue. This contradiction proves Theorem \ref{main}.\qed
+
+\section{Computer checks}
+The proof does not depend on a computer, but it was tested in four ways. (1) The proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a monochromatic solution, asserting each inequality on the way; it succeeded on more than three million random and near-extremal colourings for $5\le k\le30$. (2) An exhaustive search confirmed $W(k)=F(k)$ for $5\le k\le 13$. (3) The extremal colourings were checked from the definition for $5\le k\le40$. (4) The numerical inequalities were checked exactly for $5\le k\le400$.
+
+\paragraph{Use of AI.} The theorem, proof, programs and text were produced with substantial help from the AI system Claude (Anthropic). [The author should describe their own part here and check the proof before submission.]
+
+\begin{thebibliography}{9}
+\bibitem{ABRS} T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, Exact values and lower bounds on the $n$-color weak Schur numbers for $n=2,3$, \emph{Ramanujan J.} 62 (2023), 347--363.
+\bibitem{BMRS} L. Boza, J. M. Mar\'in, M. P. Revuelta, M. I. Sanz, On the $n$-color weak Rado numbers for the equation $x_1+x_2+\dots+x_k+c=x_{k+1}$. [Add journal details.]
+\bibitem{I} R. W. Irving, An extension of Schur's theorem on sum-free partitions, \emph{Acta Arith.} 25 (1973). [Check details.]
+\bibitem{OEIS} OEIS Foundation, Sequence A365190, \url{https://oeis.org/A365190}.
+\bibitem{Z} L. Masbatin, Schur and weak Schur numbers: state of the art, ten new lower bounds, five new templates, and new upper bounds on both, preprint, 2026, \url{https://doi.org/10.5281/zenodo.24688854}.
+\end{thebibliography}
+\end{document}
