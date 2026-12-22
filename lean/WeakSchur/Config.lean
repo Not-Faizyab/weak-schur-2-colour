@@ -1,6 +1,6 @@
 import WeakSchur.Seq
 
-/-! # The setup of the upper bound: `s`, `Δ`, `σ`, `u` and the bounds on the red list (Lemma 4)
+/-! # The setup of the upper bound: `s`, `Δ`, `σ`, `u` and the bounds on the red list (Lemma 5)
 
 `Nat.nth B i`, `Nat.nth R i` are the increasing lists, indexed from `0`. -/
 
@@ -232,7 +232,7 @@ lemma g_le_u (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth B k ≤ k + s + u + 1 :=
   have := h.room.2
   omega
 
-/-- Lemma 4 (i): `r_{k+1} ≤ σ + k`. -/
+/-- Lemma 5 (i): `r_{k+1} ≤ σ + k`. -/
 lemma r_k_le (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth R k ≤ sig k B + k := by
   have hs := h.hs
   by_cases hq : k - s ≤ u
@@ -246,7 +246,7 @@ lemma r_k_le (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth R k ≤ sig k B + k := b
     have h3 := h.g_le_u hu hg
     omega
 
-/-- Lemma 4 (ii): bound for a tail of the `k` smallest red integers. Here `w = u - g + 1`. -/
+/-- Lemma 5 (ii): bound for a tail of the `k` smallest red integers. Here `w = u - g + 1`. -/
 lemma tail (hg : Nat.nth B k ≤ 2 * k + 1) {w : ℕ} (hw : w + Nat.nth B k = k + s + u + 1)
     {v m : ℕ} (hv : v + m = k - s) :
     ∑ j ∈ range m, Nat.nth R (s + (v + j)) + m * w

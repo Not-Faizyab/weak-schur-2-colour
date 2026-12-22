@@ -1,6 +1,6 @@
 import WeakSchur.Config
 
-/-! # Cases 1 and 2 of the paper, and the inequality (5) for Case 3 -/
+/-! # Cases 1 and 2 of the paper, and the inequality (6) for Case 3 -/
 
 open Finset
 
@@ -12,7 +12,7 @@ variable {k N s : ℕ} {R B : ℕ → Prop} (h : Cfg k N s R B)
 include h
 
 /-- Either two consecutive integers occur among `b_1, …, b_k`, and the last such pair `(p, p+1)`
-satisfies `b_k - p - 1 ≤ Δ` (inequality (4) of the paper), or we are in the odd/even case. -/
+satisfies `b_k - p - 1 ≤ Δ` (inequality (5) of the paper), or we are in the odd/even case. -/
 lemma pair_or_odd :
     (∃ j, j + 1 < k ∧ Nat.nth B (j + 1) = Nat.nth B j + 1 ∧ k + s ≤ Nat.nth B j + 1 + del k s B)
       ∨ (s + 1 = k ∧ ∀ j < k, Nat.nth B j = 2 * j + 1) := by
@@ -77,7 +77,7 @@ lemma pair_or_odd :
     have := key j hj
     omega
 
-/-- Inequality (5) of the paper: an exchange with `x` among the `k` smallest red integers. -/
+/-- Inequality (6) of the paper: an exchange with `x` among the `k` smallest red integers. -/
 lemma tau (hg : Nat.nth B k ≤ 2 * k + 1) {i : ℕ} (hi : i < k) {Q Y : Finset ℕ}
     (hQ : ∀ q ∈ Q, B q) (cQ : Q.card + 1 = k) (hY : ∀ y ∈ Y, B y) (cY : Y.card = k)
     (hQx : ∀ q ∈ Q, q < Nat.nth R i) (e : Nat.nth R i + ∑ q ∈ Q, q = ∑ y ∈ Y, y) :

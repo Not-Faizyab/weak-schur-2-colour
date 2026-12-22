@@ -24,8 +24,8 @@ for k in range(5,401):
         if s>=3: assert 4*(k-s)-6<=lam and (k-1)<2*(k-s-1) and (k-1)<3*(k-s-3)
         a=(s+2)*lam/ka; b=5*lam/ka
         assert a<=(2*(k-3) if s==2 else (k+1)*(Fr(k,2)+s)); assert b<=(Fr(5*(k-3),2) if s==2 else 5*(k+2*s))
-        assert k*k+k+2*k*s-b>=5*s+4*k-2                                  # (10)
-        assert s*(T+k*s)-a-(k*k-k*s+s*s+3*s)>0                           # (12)
+        assert k*k+k+2*k*s-b>=5*s+4*k-2                                  # (14)
+        assert s*(T+k*s)-a-(k*k-k*s+s*s+3*s)>0                           # (16)
         assert (k-1)*(k-2)//2+(k-s)*(k-s-1)//2+s*(s+1)//2+2*s+2*k-1==k*k-k*s+s*s+3*s
         assert N>=4*(T+k*s)
 print('all inequalities hold for k = 5..400')
