@@ -1,42 +1,89 @@
 # Two-colour weak Schur numbers
 
-W(k) = least N such that every 2-colouring of 1..N has k distinct numbers and their sum, all of one colour.
+**Syed Faizyab Mujtaba** · [Paper (PDF)](paper.pdf) · [Lean 4 proof](lean/WeakSchur/Main.lean)
 
-**Theorem (22 Dec 2026, proof verified in Lean 4; not yet peer reviewed):** for every k >= 5
+Colour the integers 1, 2, …, N with two colours. How large must N be before some k *different* numbers and their sum are guaranteed to share a colour? The least such N is the two-colour weak Schur number, written W(k) here and WS_k(2) in the literature.
 
-    W(k) = k(k^2+2k-1)/2 + (k-1) * max( k-1, max over s of s(k-2-2s)/2 )
+**Theorem.** For every k ≥ 5,
 
-- 5 <= k <= 19: this is (k^3+4k^2-5k+2)/2, the known lower bound of Ahmed, Boza, Revuelta, Sanz (2023).
-- k >= 20: strictly larger than that bound. A three-block colouring is optimal.
+```math
+W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\{k-1,\ \max_{0\le s<k}\frac{s(k-2-2s)}{2}\right\}
+```
 
-## Lean proof
+| k | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 15 | 19 | 20 | 21 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W(k) | 101 | 166 | 253 | 365 | 505 | 676 | 881 | 1123 | 2101 | 4105 | 4770 | 5511 | 9217 |
 
-`lean/` holds a complete formal proof with Mathlib: no `sorry`, only the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
-To trust the result you only need to read `Mono`, `M2` and `F` in `lean/WeakSchur/Defs.lean` and the statements in `lean/WeakSchur/Main.lean`:
+- **5 ≤ k ≤ 19:** W(k) = (k³ + 4k² − 5k + 2)/2. This is the lower bound of [Ahmed, Boza, Revuelta and Sanz (2023)](https://link.springer.com/article/10.1007/s11139-023-00760-y), who proved equality for k = 6 and 7.
+- **k ≥ 20:** W(k) is strictly larger than that bound, and W(k) = (9/16)k³ + (11/16)k² + O(k).
 
-- `two_colour_weak_schur`: for k >= 5, `F k` is the least N such that every 2-colouring has the wanted solution.
-- `mono_iff`: `Mono` says the same as x1 + ... + xk = y with distinct xi in 1..N and y <= N.
-- `two_colour_weak_schur_small`, `F_large`: the closed forms for 5 <= k <= 19 and k >= 19.
+**Status:** the proof is verified in Lean 4 but has not been peer reviewed. I know of no earlier proof. If you do, please open an issue.
 
-Check it yourself (needs [elan](https://github.com/leanprover/elan)):
+## A quick example: k = 20
 
-    cd lean
-    lake exe cache get
-    lake build
+The 2023 bound gives W(20) ≥ 4751. This colouring of 1, …, 4769 does better:
 
-The build prints the axioms used. On 22 Dec 2026 it was also re-checked with `leanchecker` and with the independent checker Nanoda (9,941 declarations, no errors).
+| Numbers | Colour |
+|---|---|
+| 1 – 4 | red |
+| 5 – 289 | blue |
+| 290 – 4769 | red |
 
-## Files
+- **Blue:** 20 different blue numbers add up to at least 5 + 6 + … + 24 = 290, which is not blue.
+- **Red:** 20 different red numbers add up to at least (1 + 2 + 3 + 4) + (290 + … + 305) = 4770, which is past the end.
+
+So W(20) ≥ 4770, and the theorem says this is exact.
+
+## Check the Lean proof
+
+The proof in [`lean/`](lean) uses Mathlib. It has no `sorry` and depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. You need [elan](https://github.com/leanprover/elan), which installs the right Lean version:
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+
+The build ends by printing the axioms used. To be sure that the right statement is proved, read the short definitions `Mono`, `M2` and `F` in [`Defs.lean`](lean/WeakSchur/Defs.lean) and these theorems in [`Main.lean`](lean/WeakSchur/Main.lean):
+
+| Theorem | What it says |
+|---|---|
+| `two_colour_weak_schur` | for k ≥ 5, `F k` is the least N that works |
+| `mono_iff` | `Mono` means x₁ + … + x_k = y with different xᵢ in 1..N, y ≤ N, all of one colour |
+| `two_colour_weak_schur_small` | the closed form for 5 ≤ k ≤ 19 |
+| `F_large` | the closed form for k ≥ 19 |
+
+The proof was also accepted by the independent checker [Nanoda](https://github.com/ammkrn/nanoda_lib).
+
+## Run the other checks
+
+These are extra tests. The proof does not depend on them. They need Python 3, and a C++ compiler for the search.
+
+```bash
+python3 lower.py              # extremal colourings, checked from the definition
+python3 check_paper.py        # every inequality in the paper, exactly, for k = 5..400
+python3 test_random.py 12 10  # the proof as a program, on random colourings (k = 12, 10 seconds)
+```
+
+```bash
+g++ -O3 -march=native -o w2b w2b.cpp
+./w2b 8 364 60                # finds a colouring of 1..364 without a solution
+./w2b 8 365 60                # exhaustive search: none exists for 1..365
+```
 
 | File | What it is |
 |---|---|
-| `paper.pdf`, `paper.tex` | statement and full proof |
-| `lean/` | the formal proof, one file per part of the paper |
-| `proof.py` | the proof as a program: turns any colouring of 1..W(k) into a solution, asserting every inequality |
-| `test_random.py k secs` | attacks `proof.py` with random and near-extremal colourings |
-| `check_paper.py` | the numerical inequalities, exactly, for k = 5..400 |
-| `lower.py`, `lower2.py` | the extremal colourings, checked from the definition for k = 5..40 |
-| `w2b.cpp` | exhaustive search `./w2b k N secs`; confirms W(k) for k = 5..13 |
-| `look.py`, `lazy.py`, `leaf.py`, `exc.py`, `part.py`, `lemma2.py` | earlier pilot experiments |
+| [`paper.tex`](paper.tex) | source of the paper |
+| [`proof.py`](proof.py) | the proof as a program: finds a solution in any colouring of 1..W(k) and asserts every inequality on the way |
+| [`w2b.cpp`](w2b.cpp) | exhaustive search; confirms W(k) for k = 5..13 ([k = 13 output](search_k13.txt)) |
+| [`lower2.py`](lower2.py) | the extremal colourings for k = 5..40 |
+| [`pilot/`](pilot) | early experiments, kept for the record |
 
-`lemma2.py` and the pilot were written for the first guess, (k^3+4k^2-5k+2)/2 for all k, which is false from k = 20 on.
+## Use of AI
+
+The theorem, proof, Lean code, programs and text were produced with substantial help from the AI system Claude (Anthropic). Syed Faizyab Mujtaba chose to pursue the problem and directed the work.
+
+## References
+
+- T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, [Exact values and lower bounds on the n-color weak Schur numbers for n = 2, 3](https://link.springer.com/article/10.1007/s11139-023-00760-y), *Ramanujan J.* 62 (2023), 347–363.
+- OEIS [A365190](https://oeis.org/A365190), the weak Schur numbers for 2-coloring.
