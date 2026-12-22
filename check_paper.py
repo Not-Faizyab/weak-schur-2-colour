@@ -46,6 +46,11 @@ for k in range(5, 401):
         assert comb(k-1,2)+comb(k-s,2)+s*(s+1)//2+2*s+2*k-1 == k*k-k*s+s*s+3*s
         assert 2*N1 >= 8*(k*k-k) and T+k*s <= k*k-k
         sg = T+k*s; assert k*sg-T-G(k,s) == ((s-1)*T-comb(k-s,2))+(k*s*s-s*(s+1)//2) >= 0              # case (C)
+    if k >= 19:                                                          # Corollary 6
+        assert 2*(k+1)*N1 + k*k-5*k+2 == k**4+5*k**3-8*k+4 + 2*(k*k-1)*(Fr((k-2)**2-e,16)-(k-1))
+        for s in best:
+            sg = T+k*s; red = s*(s+1)//2+sum(range(sg, sg+k-s-1)); blue = sum(range(s+1, s+k))
+            assert red == N1-(sg+k-s-1) and blue == sg-(s+k) and red+blue == N1-2*k+1
     if k <= 19:                                                          # case (A)
         sg = T+k; top = k*sg-T
         assert 1+(k-1)*sg+comb(k-1,2) == G(k,1) and 1+(k-1)*top-comb(k-1,2) > G(k,1)+T-2

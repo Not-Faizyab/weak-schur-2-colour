@@ -42,7 +42,7 @@ lemma ne (h : Good k N R B) {m n : ℕ} (hm : R m) (hn : B n) : m ≠ n :=
 lemma or (h : Good k N R B) {n : ℕ} (hn : 1 ≤ n) : R n ∨ B n := by
   have := h.part n hn; tauto
 
-/-- The exchange lemma (Lemma 6 of the paper). -/
+/-- The exchange lemma (Lemma 7 of the paper). -/
 lemma exchange (h : Good k N R B) {x : ℕ} {Z Q Y : Finset ℕ} (hx : R x)
     (hZ : ∀ z ∈ Z, R z) (hxZ : x ∉ Z) (cZ : Z.card + 1 = k)
     (hQ : ∀ q ∈ Q, B q) (cQ : Q.card + 1 = k) (hY : ∀ y ∈ Y, B y) (cY : Y.card = k)

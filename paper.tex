@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For $k,n\ge2$ the weak Schur number $WS_k(n)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $n$ colours contains distinct integers $x_1,\dots,x_k$ of one colour whose sum is at most $N$ and has the same colour. For two colours, Ahmed, Boza, Revuelta and Sanz proved $WS_k(2)\ge\frac12(k^3+4k^2-5k+2)$ for $k\ge5$, with equality known for $k=5,6,7$. We determine $WS_k(2)$ for every integer $k\ge5$, and we find all optimal colourings. The bound above is exact precisely for $5\le k\le19$; from $k=19$ on, a simpler colouring with three blocks is optimal, and $WS_k(2)=\frac9{16}k^3+\frac{11}{16}k^2+O(k)$. The same idea gives $WS_k(n)\ge\bigl(1-\frac1{2n}\bigr)^nk^{n+1}-O(k^n)$ for every fixed $n$, where the best constant we found in the literature is $\frac12$, and it improves the known bound for three colours for every $k\ge24$. The results on two and three colours and the block colourings have been verified in the proof assistant Lean.
+For $k,n\ge2$ the weak Schur number $WS_k(n)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $n$ colours contains distinct integers $x_1,\dots,x_k$ of one colour whose sum is at most $N$ and has the same colour. For two colours, Ahmed, Boza, Revuelta and Sanz proved $WS_k(2)\ge\frac12(k^3+4k^2-5k+2)$ for $k\ge5$, with equality known for $k=5,6,7$. We determine $WS_k(2)$ for every integer $k\ge5$, and we find all optimal colourings. The bound above is exact precisely for $5\le k\le19$; from $k=19$ on, a simpler colouring with three blocks is optimal, and $WS_k(2)=\frac9{16}k^3+\frac{11}{16}k^2+O(k)$. The same idea gives $WS_k(n)\ge\bigl(1-\frac1{2n}\bigr)^nk^{n+1}-O(k^n)$ for every fixed $n$, where the best constant we found in the literature is $\frac12$, and, for three colours, an improvement of the known bound for every $k\ge20$. The results on two and three colours and the block colourings have been verified in the proof assistant Lean.
 
 \medskip\noindent\emph{Keywords:} weak Schur numbers, weakly sum-free sets, Rado numbers, formal proof.\\
 \emph{Mathematics Subject Classification:} 05D10, 05C55, 11B75.
@@ -96,12 +96,20 @@ $k\ge19$&\seg{redc}{14mm}{$1$ \dots\ $s$}\seg{bluec}{41mm}{$s{+}1$ \dots\ $T{+}k
 Then $WS_k(n)\ge a_n$. In particular, for fixed $n$ and $k\to\infty$,
 \[WS_k(n)\ge\Bigl(1-\frac1{2n}\Bigr)^nk^{n+1}-O(k^n).\]
 \end{theorem}
-\begin{corollary}\label{three} $WS_k(3)>\frac12(k^4+5k^3-8k+4)$ for every $k\ge24$.\end{corollary}
-The right side is the bound of \cite{ABRS} for three colours, which holds for $k\ge8$. The general bound of Boza, Revuelta and Sanz \cite{BRS} also has leading term $\frac12k^{n+1}$. The constants in Theorem \ref{many} are $\frac9{16}=0.5625$ for $n=2$ and $\frac{125}{216}\approx0.5787$ for $n=3$, and they increase to $e^{-1/2}\approx0.6065$. By Corollary \ref{cor} the constant is best possible for $n=2$. As an example, $k=24$ and $(s_1,s_2)=(3,4)$ give $WS_{24}(3)\ge201092$, compared with $200354$ from \cite{ABRS}.
+The general bound of Boza, Revuelta and Sanz \cite{BRS} has leading term $\frac12k^{n+1}$. The constants in Theorem \ref{many} are $\frac9{16}=0.5625$ for $n=2$ and $\frac{125}{216}\approx0.5787$ for $n=3$, and they increase to $e^{-1/2}\approx0.6065$. By Corollary \ref{cor} the constant is best possible for $n=2$.
+
+For moderate $k$ it is better to extend an optimal colouring with two colours by a third colour. This is a special case of the following lemma. A recursion of this kind, with other blocks, is given in \cite[Lemma 3.1]{BRS}; here the lengths of the new blocks depend on the given colouring.
+\begin{lemma}[Extension]\label{ext} Let $k\ge2$, $n\ge1$ and $W\ge2$. Suppose that $[1,W-1]$ has a colouring with $n$ colours that contains no $k$ distinct integers of one colour together with their sum in the same colour, and that every colour $i$ occurs at least $k-1$ times. Let $\rho_i$ be the sum of the $k-1$ smallest integers of colour $i$. Then
+\[WS_k(n+1)\ge kW+\binom k2+\rho_1+\dots+\rho_n .\]
+\end{lemma}
+\begin{corollary}\label{three} For every $k\ge19$,
+\[WS_k(3)\ge(k+1)WS_k(2)+\frac{k^2-5k+2}2=\frac{k^4+5k^3-8k+4}2+(k^2-1)\Bigl(\frac{(k-2)^2-\varepsilon}{16}-(k-1)\Bigr).\]
+\end{corollary}
+The first fraction on the right is the bound of \cite{ABRS} for three colours, which holds for $k\ge8$. The last factor is $0$ for $k=19$ and positive for $k\ge20$, so Corollary \ref{three} improves that bound for every $k\ge20$. For example, $WS_{20}(3)\ge100321$, compared with $99922$. For large $k$ Theorem \ref{many} is better, since $\frac{125}{216}>\frac9{16}$.
 
 \paragraph{Idea of the proof.} The lower bounds are the colourings above. For the upper bound, suppose that $N\ge F(k)-1$ and that $[1,N]$ is coloured without a solution. If $P$ is a set of $k-1$ red integers and $x\notin P$ is red, then $x+\sum P$ is blue; and similarly with the colours exchanged. So adding the sum of $k-1$ integers of one colour to another integer of that colour changes the colour. Doing this first with red and then with blue integers, in two different ways that lead to the same total, gives a contradiction (Lemma \ref{ex}). This works whenever that total is at most $N$. If both colours are well represented among the small integers, the total is far below $N$. The only colourings for which it is not are close to the extremal ones: one colour has only $s$ small integers with $s$ of moderate size, and its next integers are about as large as they can be. In that case the other colour contains almost all integers up to that point, so its sums are very flexible, and we show that the sum $c$ of the $k$ smallest red integers is also a sum of $k$ blue integers. If $c\le N$, then $c$ can have neither colour. If $c>N$, all our estimates must be equalities, and this forces the colouring to be one of those in Theorem \ref{opt} and $N=F(k)-1$.
 
-\paragraph{Formal verification.} Theorems \ref{main} and \ref{opt}, Corollaries \ref{cor} (except for the asymptotic form) and \ref{three}, and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} have been verified in Lean 4, for all $k$ in the stated ranges; see Section \ref{lean}. The written proof below is complete and does not depend on a computer.
+\paragraph{Formal verification.} Theorems \ref{main} and \ref{opt}, Corollaries \ref{cor} (except for the asymptotic form) and \ref{three}, the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many}, and Lemma \ref{ext} for $n=2$ have been verified in Lean 4, for all $k$ in the stated ranges; see Section \ref{lean}. The written proof below is complete and does not depend on a computer.
 
 \section{Lower bounds}\label{low}
 Throughout, $T=\frac{k(k+1)}2$, $\s X$ is the sum of a finite set $X$ of integers, $[a,b]$ is an interval of integers, and $G_s$ is defined in \eqref{G}. A colouring of $[1,N]$ is \emph{good} if no $k$ distinct integers of one colour have a sum that is at most $N$ and has that colour. So $WS_k(n)>N$ if and only if $[1,N]$ has a good colouring with $n$ colours, and the optimal colourings are the good colourings of $[1,WS_k(2)-1]$ with two colours.
@@ -115,24 +123,19 @@ and it does not have colour $i$. The colouring is good.
 Take $s_i=\lfloor k/2n\rfloor$ for all $i$. Then $a_1=\bigl(\frac12+\frac{n-1}{2n}\bigr)k^2+O(k)=\bigl(1-\frac1{2n}\bigr)k^2+O(k)$ and $a_{i+1}=\bigl(1-\frac1{2n}\bigr)k\,a_i+O(k^{i+1})$, so $a_i=\bigl(1-\frac1{2n}\bigr)^ik^{i+1}+O(k^i)$ by induction. (No choice with $s_i=\theta_ik+O(1)$ and fixed $\theta_i\in[0,1]$ gives a larger constant: the coefficient of $k^{n+1}$ is then $\bigl(\frac12+\sum\theta_i\bigr)\prod(1-\theta_i)$, a product of $n$ nonnegative factors with sum $n-\frac12$, hence at most $\bigl(1-\frac1{2n}\bigr)^n$ by the inequality between the arithmetic and the geometric mean.)
 \end{proof}
 
-\begin{proof}[Proof of Corollary \ref{three}]
-Take $n=3$ and $s_1=s_2=s=\lfloor k/6\rfloor$. Then
-\[2a_3=k^4+(2s+2)k^3-(7s^2+5s)k^2+(4s^3+5s^2+s-1)k-2s^3+2s^2+2s .\]
-Write $k=6s+\rho$ with $0\le\rho\le5$ and $s=t+4$ with $t\ge0$. Then $2a_3-(k^4+5k^3-8k+4)$ is a polynomial in $t$ of degree $4$ with the following coefficients.
-\begin{center}\small\begin{tabular}{c*{5}{r}}\toprule
-$\rho$&$t^4$&$t^3$&$t^2$&$t$&$1$\\\midrule
-0&204&2464&9992&13932&1324\\
-1&204&2600&11274&17604&4208\\
-2&204&2736&12614&21634&7578\\
-3&204&2872&14012&26034&11464\\
-4&204&3008&15468&30816&15896\\
-5&204&3144&16982&35992&20904\\\bottomrule
-\end{tabular}\end{center}
-All of them are positive, and $t\ge0$, so the difference is positive for every $k\ge24$.
-\end{proof}
-
 \begin{proof}[Proof of $WS_k(2)\ge F(k)$]
 For $n=2$ and $s_1=s$, Theorem \ref{many} says $WS_k(2)\ge G_s$, and its proof gives the three-block colouring. It remains to show that the four-block colouring is good; this gives $WS_k(2)\ge G_1+T-1=\frac{k(k^2+2k-1)}2+(k-1)^2$ for $k\ge5$. This is \eqref{old}, and we include the short proof for completeness. As above, sums of $k$ distinct red integers are at least $G_1$, hence blue or too large. The sum of $k$ distinct integers of $[2,T+k-1]$ is at least $T+k$ and at most $k(T+k)-T=G_1-\frac{(k-1)(k-4)}2<G_1$, hence red. If a blue integer $\ge G_1$ is used, the sum is at least $G_1+2+\dots+k=G_1+T-1$, which is too large.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{ext}]
+Let $X=kW+\binom k2$. Keep the given colouring of $[1,W-1]$ with the colours $1,\dots,n$, give colour $n+1$ to $[W,X-1]$, and give colour $i$ to the block $[X_i,X_i+\rho_i-1]$, where $X_1=X$ and $X_{i+1}=X_i+\rho_i$. This colours the integers up to $X+\rho_1+\dots+\rho_n-1$. We show that the colouring is good.
+
+The sum of $k$ distinct integers of colour $n+1$ is at least $W+(W+1)+\dots+(W+k-1)=X$, so it does not have colour $n+1$. Now consider $k$ distinct integers of colour $i\le n$. If all of them are less than $W$, their sum is less than $kW\le X$. By assumption it does not have colour $i$ if it is less than $W$, and otherwise it lies in $[W,X-1]$ and has colour $n+1$. If exactly one of them is in the new block, their sum is at least $X_i+\rho_i$. If at least two are, their sum is at least $X_i+X\ge X_i+\rho_i$, because $\rho_i<kW\le X$. In both cases the sum lies beyond the last integer of colour $i$.
+\end{proof}
+\begin{proof}[Proof of Corollary \ref{three}]
+Let $k\ge19$ and let $s$ be an integer with $\frac k4-1\le s\le\frac k4$. Then $W=F(k)=G_s$ (see the explanation after Theorem \ref{main}), and we can apply Lemma \ref{ext} to the three-block colouring of $[1,W-1]$. Put $\sigma=T+ks$. The $k-1$ smallest red integers are $1,\dots,s$ and $\sigma,\dots,\sigma+k-s-2$. Their sum is $\rho_1=G_s-(\sigma+k-s-1)$, because $G_s$ is the sum of the $k$ smallest numbers in $[1,s]\cup[\sigma,\infty)$. The $k-1$ smallest blue integers are $s+1,\dots,s+k-1$, with sum $\rho_2=\sigma-(s+k)$. So $\rho_1+\rho_2=W-2k+1$ and
+\[WS_k(3)\ge kW+\binom k2+W-2k+1=(k+1)F(k)+\frac{k^2-5k+2}2 .\]
+By \eqref{F} and Corollary \ref{cor}, $2F(k)=k^3+4k^2-5k+2+2(k-1)(M-k+1)$ with $M=\frac{(k-2)^2-\varepsilon}{16}$. Since $(k+1)(k^3+4k^2-5k+2)+k^2-5k+2=k^4+5k^3-8k+4$, the claimed identity follows.
 \end{proof}
 
 \section{Upper bound: preparations}\label{prep}
@@ -332,7 +335,7 @@ So the colouring is the four-block colouring, and $k\le19$.
 This shows that a good colouring of $[1,N]$ with $N\ge F(k)-1$ exists only for $N=F(k)-1$, which proves $WS_k(2)\le F(k)$ and, with Section \ref{low}, Theorem \ref{main}. It also shows that every optimal colouring is one of those listed in Theorem \ref{opt}. Conversely, the listed colourings are good by Section \ref{low}, and they are colourings of $[1,F(k)-1]$ because $G_1+T-1=F(k)$ for $5\le k\le19$ and $G_s=F(k)$ for $k\ge19$ and $\frac k4-1\le s\le\frac k4$. This proves Theorem \ref{opt}.\qed
 
 \section{Formal proof and computer checks}\label{lean}
-Theorems \ref{main} and \ref{opt}, the closed forms in Corollary \ref{cor}, Corollary \ref{three} and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} are formalised in Lean~4 \cite{Lean} (version 4.37.1) with the library Mathlib \cite{Mathlib}. The code is available at
+Theorems \ref{main} and \ref{opt}, the closed forms in Corollary \ref{cor}, Corollary \ref{three}, the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} and the case $n=2$ of Lemma \ref{ext} are formalised in Lean~4 \cite{Lean} (version 4.37.1) with the library Mathlib \cite{Mathlib}. The code is available at
 \begin{center}\url{https://github.com/Not-Faizyab/weak-schur-2-colour}.\end{center}
 It has no gaps and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The main statement is
 \begin{center}\small\begin{tabular}{l}
@@ -342,12 +345,13 @@ It has no gaps and uses only the standard axioms \texttt{propext}, \texttt{Class
 where \texttt{Mono k N c} says that some set of $k$ positive integers has sum at most $N$ and all its elements have the same colour under $c$ as the sum. Here \texttt{k} is an arbitrary natural number with $k\ge5$, so the statement covers all infinitely many cases. The formal proofs were also accepted by the independent checker Nanoda. They follow the text closely:
 \begin{center}\small\begin{tabular}{ll@{\qquad}ll}\toprule
 Text&Lean&Text&Lean\\\midrule
-Lemma \ref{ex}&\texttt{Good.exchange}&Section \ref{near}&\texttt{Cfg.final}\\
-Lemma \ref{list}&\texttt{Cfg.r\_k\_le}, \texttt{Cfg.tail}&Lemma \ref{fill}&\texttt{interval\_sum}\\
-Case 1&\texttt{Cfg.case1}&Section \ref{end}&\texttt{Cfg.classify}\\
-Case 2&\texttt{Cfg.case2}&Theorem \ref{opt}&\texttt{optimal\_colourings}\\
-Inequality \eqref{p}&\texttt{Cfg.pair\_or\_odd}&Theorem \ref{many}&\texttt{block\_colouring}\\
-Inequality \eqref{tau}&\texttt{Cfg.tau}&Corollary \ref{three}&\texttt{three\_colours\_exists}\\\bottomrule
+Lemma \ref{ex}&\texttt{Good.exchange}&Lemma \ref{fill}&\texttt{interval\_sum}\\
+Lemma \ref{list}&\texttt{Cfg.r\_k\_le}, \texttt{Cfg.tail}&Section \ref{end}&\texttt{Cfg.classify}\\
+Case 1&\texttt{Cfg.case1}&Theorem \ref{opt}&\texttt{optimal\_colourings}\\
+Case 2&\texttt{Cfg.case2}&Theorem \ref{many}&\texttt{block\_colouring}\\
+Inequality \eqref{p}&\texttt{Cfg.pair\_or\_odd}&Lemma \ref{ext}&\texttt{extension}\\
+Inequality \eqref{tau}&\texttt{Cfg.tau}&Corollary \ref{three}&\texttt{three\_colours}\\
+Section \ref{near}&\texttt{Cfg.final}&&\\\bottomrule
 \end{tabular}\end{center}
 
 The repository also contains independent tests. These concern only finitely many $k$ and are not part of the proof. An exhaustive search confirms $WS_k(2)=F(k)$ for $5\le k\le13$, and for $5\le k\le11$ it finds exactly one optimal colouring up to exchanging the colours, as Theorem \ref{opt} says. The upper bound proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a solution, asserting each inequality on the way; it succeeded on more than two million random and near-extremal colourings for $5\le k\le30$. The colourings of Section \ref{low} were checked directly from the definition for many small parameters, and the numerical inequalities of Sections \ref{cases} and \ref{near} were checked exactly for $5\le k\le400$.
@@ -356,8 +360,8 @@ The repository also contains independent tests. These concern only finitely many
 Theorems \ref{main} and \ref{opt} answer the question completely for two colours and $k\ge5$. For more colours the following problems are open, as far as we know.
 \begin{question} Is the constant in Theorem \ref{many} best possible for $n\ge3$, that is, does $WS_k(n)\,k^{-(n+1)}$ tend to $\bigl(1-\frac1{2n}\bigr)^n$ as $k\to\infty$ for every fixed $n$?\end{question}
 This is trivial for $n=1$, where $WS_k(1)=\frac{k(k+1)}2$, and it is true for $n=2$ by Corollary \ref{cor}. For $n\ge3$ the best upper bounds known to us, those of \cite{Irving,Masbatin}, have order $k^{n+1}$ but a larger constant.
-\begin{question} Is there a $k_0$ such that $WS_k(3)=\max a_3$ for all $k\ge k_0$, where the maximum is over all $s_1,s_2$ in Theorem \ref{many}?\end{question}
-For two colours the corresponding statement is true with $k_0=19$. For three colours $k_0$ would have to be at least $24$, because for $8\le k\le23$ the bound of \cite{ABRS} is larger than $\max a_3$ (checked by computer).
+\begin{question} What is $WS_k(3)$ for large $k$?\end{question}
+The colourings of Theorem \ref{many} are not optimal for $n=3$. Sums of $k$ integers of colour $0$ are less than $ka_1$, and $ka_1\le a_3$ if $(k-s_1)(k-s_2)\ge k$. So one can give colour $0$ to the next $(p+1)+\dots+(p+k-1)=\binom k2+(k-1)p$ integers from $a_3$ on, where $p=s_1+s_2$, and the colouring stays good. This changes only terms of lower order. We do not know whether the resulting bound, with the best choice of $s_1$ and $s_2$, is exact for large $k$.
 
 \paragraph{Use of AI.} The theorems, proofs, programs and text were produced with substantial help from the AI system Claude (Anthropic). The author chose to pursue the problem and directed the work.
 

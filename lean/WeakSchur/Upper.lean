@@ -62,7 +62,7 @@ lemma Near.eq {u : ℤ} (h : Near k s D u c σ N) (hD : 0 ≤ D) (hu : 0 ≤ u) 
 
 end Arith
 
-/-- Lemma 8 of the paper. Every integer between the least and the largest sum of `k` distinct elements of `[a, b]` is
+/-- Lemma 9 of the paper. Every integer between the least and the largest sum of `k` distinct elements of `[a, b]` is
 such a sum. -/
 lemma interval_sum (k : ℕ) : ∀ a b t : ℕ, 2 * k * a + k * (k - 1) ≤ 2 * t →
     2 * t + k * (k - 1) ≤ 2 * k * b → ∃ S ⊆ Icc a b, S.card = k ∧ ∑ x ∈ S, x = t := by
