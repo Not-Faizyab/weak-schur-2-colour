@@ -1,6 +1,6 @@
 # Two-colour weak Schur numbers
 
-**Syed Faizyab Mujtaba** · [Paper (PDF)](paper.pdf) · [Lean 4 proof](lean/WeakSchur/Main.lean)
+**Syed Faizyab Mujtaba** · [Paper (PDF)](paper.pdf) · [Lean 4 proof](lean/WeakSchur/Main.lean) · [Zenodo: 10.5281/zenodo.25540318](https://doi.org/10.5281/zenodo.25540318)
 
 Colour the integers 1, 2, …, N with two colours. How large must N be before some k *different* numbers and their sum are guaranteed to share a colour? The least such N is the two-colour weak Schur number, written W(k) here and WS_k(2) in the literature.
 
@@ -95,6 +95,12 @@ The theorem, proof, Lean code, programs and text were produced with substantial 
 ## Licence
 
 The code, including the Lean proof, is under the [MIT licence](LICENSE). The paper (`paper.tex`, `paper.pdf`) is not covered by it; please cite or link to it instead of copying it.
+
+## How to cite
+
+> S. F. Mujtaba, *Two-colour weak Schur numbers for sums of k distinct integers*, preprint, 2026. https://doi.org/10.5281/zenodo.25540318
+
+The DOI [10.5281/zenodo.25540317](https://doi.org/10.5281/zenodo.25540317) always leads to the latest version.
 
 ## References
 
