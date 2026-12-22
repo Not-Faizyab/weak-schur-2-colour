@@ -90,7 +90,7 @@ g++ -O3 -march=native -o w2b w2b.cpp
 
 ## Use of AI
 
-The theorem, proof, Lean code, programs and text were produced with substantial help from the AI system Claude (Anthropic). Syed Faizyab Mujtaba chose to pursue the problem and directed the work.
+The theorem, proof, Lean code, programs and text were produced with substantial help from the AI system Claude (Anthropic). The AI system Gemini 4 Neon (Google) suggested combining the two-colour theorem with a recursion in the number of colours, which led to the three-colour bound. Syed Faizyab Mujtaba chose to pursue the problem and directed the work.
 
 ## Licence
 
