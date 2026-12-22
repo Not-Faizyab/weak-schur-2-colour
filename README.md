@@ -94,7 +94,7 @@ The theorem, proof, Lean code, programs and text were produced with substantial 
 
 ## Licence
 
-The code, including the Lean proof, is under the [MIT licence](LICENSE). The paper (`paper.tex`, `paper.pdf`) is not covered by it; please cite or link to it instead of copying it.
+The code, including the Lean proof, is under the [MIT licence](LICENSE). The paper (`paper.tex`, `paper.pdf`) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as on Zenodo.
 
 ## How to cite
 
