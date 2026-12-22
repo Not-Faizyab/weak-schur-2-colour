@@ -1,6 +1,6 @@
 import WeakSchur.Seq
 
-/-! # The setup of the upper bound: `s`, `Δ`, `σ`, `u` and the bounds on the red list (Lemma 5)
+/-! # The setup of the upper bound: `s`, `Δ`, `σ`, `u` and the bounds on the red list (Lemma 7)
 
 `Nat.nth B i`, `Nat.nth R i` are the increasing lists, indexed from `0`. -/
 
@@ -8,13 +8,14 @@ open Finset
 
 namespace WeakSchur
 
-/-- `B` is the class that first reaches `k` elements, and `k + s` is its `k`-th element. -/
+/-- `B` is the class that first reaches `k` elements, and `k + s` is its `k`-th element.
+The last two conditions follow from `F k ≤ N + 1`. -/
 structure Cfg (k N s : ℕ) (R B : ℕ → Prop) : Prop extends Good k N R B where
   hk : 5 ≤ k
   hs : s < k
   hbk : Nat.nth B (k - 1) = k + s
-  hf : k ^ 3 + 4 * k ^ 2 + 2 ≤ 2 * N + 5 * k
-  hG : G k s ≤ N
+  hf : k ^ 3 + 4 * k ^ 2 ≤ 2 * N + 5 * k
+  hG : G k s ≤ N + 1
 
 /-- Sum of the `k` smallest blue integers. -/
 noncomputable def sig (k : ℕ) (B : ℕ → Prop) : ℕ := ∑ i ∈ range k, Nat.nth B i
@@ -232,7 +233,7 @@ lemma g_le_u (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth B k ≤ k + s + u + 1 :=
   have := h.room.2
   omega
 
-/-- Lemma 5 (i): `r_{k+1} ≤ σ + k`. -/
+/-- Lemma 7 (i): `r_{k+1} ≤ σ + k`. -/
 lemma r_k_le (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth R k ≤ sig k B + k := by
   have hs := h.hs
   by_cases hq : k - s ≤ u
@@ -246,7 +247,7 @@ lemma r_k_le (hg : Nat.nth B k ≤ 2 * k + 1) : Nat.nth R k ≤ sig k B + k := b
     have h3 := h.g_le_u hu hg
     omega
 
-/-- Lemma 5 (ii): bound for a tail of the `k` smallest red integers. Here `w = u - g + 1`. -/
+/-- Lemma 7 (ii): bound for a tail of the `k` smallest red integers. Here `w = u - g + 1`. -/
 lemma tail (hg : Nat.nth B k ≤ 2 * k + 1) {w : ℕ} (hw : w + Nat.nth B k = k + s + u + 1)
     {v m : ℕ} (hv : v + m = k - s) :
     ∑ j ∈ range m, Nat.nth R (s + (v + j)) + m * w

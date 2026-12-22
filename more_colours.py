@@ -1,4 +1,4 @@
-"""Block colourings for n >= 2 colours (Theorem 3 of the paper), checked from the definition, and compared with
+"""Block colourings for n >= 2 colours (Theorem 4 of the paper), checked from the definition, and compared with
 the three-colour bound (k^4 + 5k^3 - 8k + 4)/2 of Ahmed, Boza, Revuelta and Sanz (2023)."""
 import itertools
 from lower import ok

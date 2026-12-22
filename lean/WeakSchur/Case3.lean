@@ -119,60 +119,72 @@ section Arith
 
 variable {k s D u c σ l N p : ℤ}
 
-/-- What remains after Case 3: (10), (11) of the paper and `c > N - 2σ`. All doubled. -/
+/-- What remains after Case 3, all doubled: (10), (11) of the paper and `c > N - 2σ`. -/
 structure Near (k s D u c σ N : ℤ) : Prop where
   s2 : 2 ≤ s
   ks : 2 * s + 3 ≤ k
   c_le : 2 * c + 2 * (k - s) * u + 2 * (k - s - 2) * D
     ≤ k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s))
-  lam2 : s = 2 → 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k - 6) - 2
-  lam3 : 3 ≤ s → 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k + 2 * s) - 2
+  lam2 : s = 2 → 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k - 6)
+  lam3 : 3 ≤ s → 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k + 2 * s)
   c_ge : N < c + 2 * σ
 
-/-- Case 3d (`g = 1`), with `s ≤ k - 3`. -/
+/-- Case 3d (`g = 1`), with `s ≤ k - 3`: near-extremal, or `D = u = 0` and `s` is `1` or `(k-2)/2`. -/
 lemma arith_g1 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) (hu : 0 ≤ u)
-    (hf : k ^ 3 + 4 * k ^ 2 + 2 ≤ 2 * N + 5 * k)
-    (hG : k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) ≤ 2 * N)
+    (hf : k ^ 3 + 4 * k ^ 2 ≤ 2 * N + 5 * k)
+    (hG : k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) ≤ 2 * N + 2)
     (hσ : 2 * σ + 2 * D = k * (k + 1) + 2 * (k * s)) (hkσ : k * (k - 1) + 2 * (k + s) ≤ 2 * σ)
     (hc : 2 * c + 2 * (k - s - 1) * u ≤ (k + s) * (k + s + 1) - 2 * σ + 2 * l
       + 2 * (k - s - 1) * (σ + 1) + (k - s - 1) * (k - s - 1 - 1) + 2 * D)
     (hl : l + u ≤ σ) (hl0 : 0 ≤ l) (hp : k + s ≤ p + 1 + D)
-    (ht : N + p + 1 < c + σ ∨ N + l < c + σ + k) : Near k s D u c σ N := by
+    (ht : N + p + 1 < c + σ ∨ N + l < c + σ + k) :
+    Near k s D u c σ N ∨ (D = 0 ∧ u = 0 ∧
+      2 * c ≤ k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) ∧
+      ((s = 1 ∧ 2 * N + 2 = k ^ 3 + 4 * k ^ 2 - 5 * k + 2) ∨ 2 * s + 2 = k)) := by
   have key : 2 * c + 2 * (k - s - 1) * u + 2 * (k - s - 2) * D + 2 * (σ - l)
       ≤ k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) := by
     have e : 2 * (k - s - 1) * σ = (k - s - 1) * (k * (k + 1) + 2 * (k * s) - 2 * D) := by
       rw [← hσ]; ring
     nlinarith
   -- (9) of the paper, doubled
-  have h8 : 2 * N - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
-      + 2 * (k - s - 2) * D + 2 * (k - s - 1) * u ≤ (k - 1) * (k + 2 * s) - 2 := by
+  have h8 : 2 * N + 2 - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
+      + 2 * ((k - s - 2) * D) + 2 * ((k - s - 1) * u) ≤ (k - 1) * (k + 2 * s) := by
     rcases ht with ht | ht
     · nlinarith
     · nlinarith
-  have hA : 0 ≤ (k - s - 2) * D := mul_nonneg (by linarith) hD
-  have hU : 0 ≤ (k - s - 1) * u := mul_nonneg (by linarith) hu
-  have hs2 : 2 ≤ s := by
-    by_contra hc'
-    have : s = 0 ∨ s = 1 := by omega
-    rcases this with rfl | rfl <;> nlinarith
-  have hks : 2 * s + 3 ≤ k := by
-    by_contra hc'
+  have hA : D ≤ (k - s - 2) * D := le_mul_of_one_le_left hD (by linarith)
+  have hU : u ≤ (k - s - 1) * u := le_mul_of_one_le_left hu (by linarith)
+  rcases lt_or_ge s 2 with hs2 | hs2
+  · have : s = 0 ∨ s = 1 := by omega
+    rcases this with rfl | rfl
+    · exfalso; nlinarith
+    · right
+      have h1 : 2 * D + 2 * u ≤ 0 := by nlinarith
+      have hD0 : D = 0 := by linarith
+      have hu0 : u = 0 := by linarith
+      subst hD0 hu0
+      exact ⟨rfl, rfl, by nlinarith, Or.inl ⟨rfl, by nlinarith⟩⟩
+  rcases lt_or_ge k (2 * s + 3) with hks | hks
+  · right
     have h1 : 0 ≤ 2 * s - k + 2 := by omega
-    have h2 : 0 ≤ (k - 1) * ((s - 1) * (2 * s - k + 2)) :=
-      mul_nonneg (by linarith) (mul_nonneg (by linarith) h1)
-    nlinarith
-  refine ⟨hs2, hks, by nlinarith, ?_, ?_, ?_⟩
-  · rintro rfl; nlinarith
-  · intro _; nlinarith
-  · rcases ht with ht | ht <;> nlinarith
+    have h3 : 2 * s - k + 2 ≤ (k - 1) * ((s - 1) * (2 * s - k + 2)) := by
+      have h4 : 1 ≤ (k - 1) * (s - 1) := by nlinarith
+      nlinarith [mul_le_mul_of_nonneg_right h4 h1]
+    have h2 : (2 * s - k + 2) + 2 * D + 2 * u ≤ 0 := by nlinarith
+    exact ⟨by linarith, by linarith, by nlinarith, Or.inr (by linarith)⟩
+  · left
+    refine ⟨hs2, hks, by nlinarith, ?_, ?_, ?_⟩
+    · rintro rfl; nlinarith
+    · intro _; nlinarith
+    · rcases ht with ht | ht <;> nlinarith
 
 /-- Case 3c (`g = 2`), with `s ≤ k - 3`; here `u ≥ 1`. -/
 lemma arith_g2 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) (hu : 1 ≤ u)
-    (hf : k ^ 3 + 4 * k ^ 2 + 2 ≤ 2 * N + 5 * k)
-    (hG : k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) ≤ 2 * N)
+    (hf : k ^ 3 + 4 * k ^ 2 ≤ 2 * N + 5 * k)
     (hσ : 2 * σ + 2 * D = k * (k + 1) + 2 * (k * s)) (hkσ : k * (k - 1) + 2 * (k + s) ≤ 2 * σ)
     (hc : 2 * c + 2 * (k - s - 1) * (u - 1) ≤ (k + s) * (k + s + 1) - 2 * σ + 2 * (k + s + 1)
       + 2 * (k - s - 1) * (σ + 1) + (k - s - 1) * (k - s - 1 - 1) + 2 * D)
+    (hG : k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)) ≤ 2 * N + 2)
     (hp : k + s ≤ p + 1 + D)
     (ht : N + p < c + σ ∨ N + (k + s + 1) < c + σ + k) : Near k s D u c σ N := by
   have key : 2 * c + 2 * (k - s - 1) * (u - 1) + 2 * (k - s - 2) * D + 2 * (σ - (k + s + 1))
@@ -183,8 +195,8 @@ lemma arith_g2 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) 
   have hA : 0 ≤ (k - s - 3) * D := mul_nonneg (by linarith) hD
   have hU : 0 ≤ (k - s - 1) * (u - 1) := mul_nonneg (by linarith) (by linarith)
   -- (8) of the paper, doubled
-  have h7 : 2 * N - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
-      + 2 * ((k - s - 3) * D) + 2 * ((k - s - 1) * (u - 1)) ≤ 2 * (k - 1) := by
+  have h7 : 2 * N + 2 - (k * (k ^ 2 + 2 * k - 1) + (k - 1) * (s * (k - 2 - 2 * s)))
+      + 2 * ((k - s - 3) * D) + 2 * ((k - s - 1) * (u - 1)) ≤ 2 * k := by
     rcases ht with ht | ht
     · nlinarith
     · nlinarith
@@ -203,15 +215,15 @@ lemma arith_g2 (hk : 5 ≤ k) (hs : 0 ≤ s) (hsk : s + 3 ≤ k) (hD : 0 ≤ D) 
     have : (k - s - 1) * 2 ≤ (k - s - 1) * (u - 1) :=
       mul_le_mul_of_nonneg_left (by omega) (by linarith)
     nlinarith
-  have hD2 : D ≤ 2 := by
+  have hD2 : D ≤ 3 := by
     by_contra hc'
-    have : (k - s - 3) * 3 ≤ (k - s - 3) * D :=
+    have : (k - s - 3) * 4 ≤ (k - s - 3) * D :=
       mul_le_mul_of_nonneg_left (by omega) (by linarith)
     nlinarith
   refine ⟨by linarith, hks, ?_, by intro h2; omega, ?_, ?_⟩
   · nlinarith
   · intro _
-    have h1 : (k - s - 2) * D ≤ (k - s - 2) * 2 := mul_le_mul_of_nonneg_left hD2 (by linarith)
+    have h1 : (k - s - 2) * D ≤ (k - s - 2) * 3 := mul_le_mul_of_nonneg_left hD2 (by linarith)
     have h2 : (k - s - 1) * u ≤ (k - s - 1) * 2 := mul_le_mul_of_nonneg_left hu2 (by linarith)
     nlinarith
   · rcases ht with ht | ht <;> nlinarith

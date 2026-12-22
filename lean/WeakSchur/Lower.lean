@@ -107,9 +107,8 @@ lemma red_sum_ge {k s : ℕ} (hs : s < k) (S : Finset ℕ) (hc : S.card = k)
 
 /-- Three blocks: `[1,s]`, `[s+1, T+ks-1]`, `[T+ks, G_s-1]`. -/
 lemma three_blocks {k s : ℕ} (hs : s < k) :
-    ∃ χ : ℕ → Bool, ¬ Mono k (G k s - 1) χ := by
+    ¬ Mono k (G k s - 1) (fun n => decide (s < n ∧ n < k * (k + 1) / 2 + k * s)) := by
   set τ := k * (k + 1) / 2 + k * s with hτ
-  refine ⟨fun n => decide (s < n ∧ n < τ), ?_⟩
   rintro ⟨S, hc, h0, hN, hχ⟩
   have h1 : ∀ x ∈ S, 1 ≤ x := fun x hx => Nat.one_le_iff_ne_zero.2 fun h => h0 (h ▸ hx)
   by_cases hb : s < ∑ y ∈ S, y ∧ ∑ y ∈ S, y < τ
@@ -143,14 +142,14 @@ lemma three_blocks {k s : ℕ} (hs : s < k) :
 
 /-- Four blocks: `{1}`, `[2, T+k-1]`, `[T+k, c-1]`, `[c, c+T-2]` with `c = G_1`. -/
 lemma four_blocks {k : ℕ} (hk : 5 ≤ k) :
-    ∃ χ : ℕ → Bool, ¬ Mono k (G k 1 + k * (k + 1) / 2 - 2) χ := by
+    ¬ Mono k (G k 1 + k * (k + 1) / 2 - 2)
+      (fun n => decide ((2 ≤ n ∧ n < k * (k + 1) / 2 + k) ∨ G k 1 ≤ n)) := by
   set T := k * (k + 1) / 2 with hT
   have h2 := two_tri k
   rw [← hT] at h2
   set c := G k 1 with hcdef
   have hG := two_G (show 1 < k by omega)
   rw [← hcdef] at hG
-  refine ⟨fun n => decide ((2 ≤ n ∧ n < T + k) ∨ c ≤ n), ?_⟩
   rintro ⟨S, hc, h0, hN, hχ⟩
   have h1 : ∀ x ∈ S, 1 ≤ x := fun x hx => Nat.one_le_iff_ne_zero.2 fun h => h0 (h ▸ hx)
   by_cases hb : (2 ≤ ∑ y ∈ S, y ∧ ∑ y ∈ S, y < T + k) ∨ c ≤ ∑ y ∈ S, y
@@ -214,8 +213,8 @@ theorem lower_bound {k : ℕ} (hk : 5 ≤ k) : ∃ χ : ℕ → Bool, ¬ Mono k 
         nlinarith
       omega
     rw [e]
-    exact four_blocks hk
+    exact ⟨_, four_blocks hk⟩
   · rw [h]
-    exact three_blocks hs
+    exact ⟨_, three_blocks hs⟩
 
 end WeakSchur
