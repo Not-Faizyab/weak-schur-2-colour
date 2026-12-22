@@ -4,7 +4,7 @@
 
 Colour the integers 1, 2, …, N with two colours. How large must N be before some k *different* numbers and their sum are guaranteed to share a colour? The least such N is the two-colour weak Schur number, written W(k) here and WS_k(2) in the literature.
 
-**Theorem.** For every k ≥ 5,
+**Theorem.** For every integer k ≥ 5, with no upper limit,
 
 ```math
 W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\lbrace k-1,\ \max_{0\le s\le k-1}\frac{s(k-2-2s)}{2}\right\rbrace
@@ -17,7 +17,9 @@ W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\lbrace k-1,\ \max_{0\le s\le k-1}\frac
 - **5 ≤ k ≤ 19:** W(k) = (k³ + 4k² − 5k + 2)/2. This is the lower bound of [Ahmed, Boza, Revuelta and Sanz (2023)](https://link.springer.com/article/10.1007/s11139-023-00760-y), who proved equality for k = 6 and 7.
 - **k ≥ 20:** W(k) is strictly larger than that bound, and W(k) = (9/16)k³ + (11/16)k² + O(k).
 
-**More colours.** For n colours, a similar block colouring gives WS_k(n) ≥ (1 − 1/(2n))ⁿ kⁿ⁺¹ (1 + o(1)). The best constant I found in the literature is 1/2. For three colours it beats the 2023 bound from k = 24 on (checked up to k = 1000); for example WS_24(3) ≥ 201092, compared with 200354. For two colours the constant 9/16 is best possible, by the theorem.
+**Optimal colourings.** The theorem also comes with a complete list of the best colourings, those of 1, …, W(k) − 1 without a solution. Up to swapping the colours there is exactly one for 5 ≤ k ≤ 18, two for k = 19, and for k ≥ 20 one, or two if k is divisible by 4.
+
+**More colours.** For n colours, a similar block colouring gives WS_k(n) ≥ (1 − 1/(2n))ⁿ kⁿ⁺¹ (1 + o(1)). The best constant I found in the literature is 1/2. For three colours it beats the 2023 bound for every k ≥ 24; for example WS_24(3) ≥ 201092, compared with 200354. For two colours the constant 9/16 is best possible, by the theorem.
 
 **Status:** the proofs are verified in Lean 4 but have not been peer reviewed. I know of no earlier proof. If you do, please open an issue.
 
@@ -51,16 +53,18 @@ The build ends by printing the axioms used. To be sure that the right statement 
 | Theorem | What it says |
 |---|---|
 | `two_colour_weak_schur` | for k ≥ 5, `F k` is the least N that works |
+| `optimal_colourings` | the complete list of optimal colourings, for every k ≥ 5 |
 | `mono_iff` | `Mono` means x₁ + … + x_k = y with different xᵢ in 1..N, y ≤ N, all of one colour |
 | `two_colour_weak_schur_small` | the closed form for 5 ≤ k ≤ 19 |
 | `F_large` | the closed form for k ≥ 19 |
 | `block_colouring` (in [`Colours.lean`](lean/WeakSchur/Colours.lean)) | the block colourings for any number of colours |
+| `three_colours_exists` (same file) | the better three-colour bound for every k ≥ 24 |
 
 The proofs were also accepted by the independent checker [Nanoda](https://github.com/ammkrn/nanoda_lib).
 
 ## Run the other checks
 
-These are extra tests. The proof does not depend on them. They need Python 3, and a C++ compiler for the search.
+These are extra tests for finitely many k. The proof covers all k ≥ 5 and does not depend on them. They need Python 3, and a C++ compiler for the search.
 
 ```bash
 python3 lower.py              # extremal colourings, checked from the definition
@@ -80,6 +84,7 @@ g++ -O3 -march=native -o w2b w2b.cpp
 | [`paper.tex`](paper.tex) | source of the paper |
 | [`proof.py`](proof.py) | the proof as a program: finds a solution in any colouring of 1..W(k) and asserts every inequality on the way |
 | [`w2b.cpp`](w2b.cpp) | exhaustive search; confirms W(k) for k = 5..13 ([k = 13 output](search_k13.txt)) |
+| [`count.cpp`](count.cpp) | lists all optimal colourings by exhaustive search (used for k = 5..11) |
 | [`lower2.py`](lower2.py) | the extremal colourings for k = 5..40 |
 | [`pilot/`](pilot) | early experiments, kept for the record |
 

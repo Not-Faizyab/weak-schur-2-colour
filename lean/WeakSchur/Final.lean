@@ -39,14 +39,14 @@ lemma Near.sigma_ge (h : Near k s D u c σ N) (hD : 0 ≤ D) (hu : 0 ≤ u)
     intro L hL; nlinarith
   rcases h.param with ⟨b, rfl, rfl⟩ | ⟨a, b, rfl, rfl⟩
   · have h2 := bound _ (h.lam2 rfl)
-    have : 0 ≤ 268 + 151 * (b : ℤ) + 31 * b ^ 2 + 2 * b ^ 3 := by positivity
+    have : 0 ≤ 258 + 151 * (b : ℤ) + 31 * b ^ 2 + 2 * b ^ 3 := by positivity
     nlinarith
   · have h2 := bound _ (h.lam3 (by omega))
     have ha : (0 : ℤ) ≤ a := by positivity
     have hb : (0 : ℤ) ≤ b := by positivity
     have : 0 ≤ 2 * ((9 + 2 * a + b : ℤ) - (3 + a) - 2) * ((9 + 2 * a + b) * ((9 + 2 * a + b) + 1)
         + 2 * ((9 + 2 * a + b) * (3 + a)) - 5 * (3 + a) - 4 * (9 + 2 * a + b) + 2)
-        - 5 * (((9 + 2 * a + b : ℤ) - 1) * ((9 + 2 * a + b) + 2 * (3 + a)) - 2) := by
+        - 5 * (((9 + 2 * a + b : ℤ) - 1) * ((9 + 2 * a + b) + 2 * (3 + a))) := by
       ring_nf; positivity
     nlinarith
 
@@ -72,22 +72,22 @@ lemma Near.upper (h : Near k s D u c σ N) (hu : 0 ≤ u)
       nlinarith
     rcases h.param with ⟨b, rfl, rfl⟩ | ⟨a, b, rfl, rfl⟩
     · have h2 := bound _ (h.lam2 rfl)
-      have : 0 ≤ 218 + 92 * (b : ℤ) + 10 * b ^ 2 := by positivity
+      have : 0 ≤ 210 + 92 * (b : ℤ) + 10 * b ^ 2 := by positivity
       nlinarith
     · have h2 := bound _ (h.lam3 (by omega))
       have : 0 ≤ ((9 + 2 * a + b : ℤ) - (3 + a) - 2) * ((3 + a) * ((9 + 2 * a + b)
           * ((9 + 2 * a + b) + 1) + 2 * ((9 + 2 * a + b) * (3 + a)))
           - 2 * ((9 + 2 * a + b) ^ 2 - (9 + 2 * a + b) * (3 + a) + (3 + a) ^ 2 + 3 * (3 + a)))
-          - ((3 + a) + 2) * (((9 + 2 * a + b : ℤ) - 1) * ((9 + 2 * a + b) + 2 * (3 + a)) - 2) := by
+          - ((3 + a) + 2) * (((9 + 2 * a + b : ℤ) - 1) * ((9 + 2 * a + b) + 2 * (3 + a))) := by
         ring_nf; positivity
       nlinarith
   have e : 2 * k * σ = k * (k * (k + 1) + 2 * (k * s) - 2 * D) := by rw [← hσ]; ring
   nlinarith
 
-/-- `N ≥ 4σ`. -/
+/-- `N + 1 ≥ 4σ`. -/
 lemma Near.four_sigma (h : Near k s D u c σ N) (hD : 0 ≤ D)
     (hσ : 2 * σ + 2 * D = k * (k + 1) + 2 * (k * s))
-    (hf : k ^ 3 + 4 * k ^ 2 + 2 ≤ 2 * N + 5 * k) : 4 * σ ≤ N := by
+    (hf : k ^ 3 + 4 * k ^ 2 ≤ 2 * N + 5 * k) : 4 * σ ≤ N + 1 := by
   have hs := h.s2
   have hks := h.ks
   have h1 : k * (2 * s + 3) ≤ k * k := mul_le_mul_of_nonneg_left hks (by linarith)
@@ -102,9 +102,9 @@ namespace Cfg
 variable {k N s : ℕ} {R B : ℕ → Prop} (h : Cfg k N s R B)
 include h
 
-/-- Section 5 of the paper: near-extremal colourings are not good either. -/
+/-- Section 5 of the paper: near-extremal colourings are not good unless `c > N`. -/
 lemma final {u : ℕ} (hu : Nat.nth R (s + u) = sig k B)
-    (hn : Near (k : ℤ) s (del k s B) u (csum k R) (sig k B) N) : False := by
+    (hn : Near (k : ℤ) s (del k s B) u (csum k R) (sig k B) N) (hcN : csum k R ≤ N) : False := by
   classical
   set σ := sig k B with hσdef
   set c := csum k R with hcdef
@@ -112,20 +112,13 @@ lemma final {u : ℕ} (hu : Nat.nth R (s + u) = sig k B)
   have hsk := h.hs
   have hσ : (2 * σ + 2 * del k s B : ℤ) = k * (k + 1) + 2 * (k * s) := by
     have := h.sig_del; zify at this; linarith
-  have hf : (k ^ 3 + 4 * k ^ 2 + 2 : ℤ) ≤ 2 * N + 5 * k := by exact_mod_cast h.hf
+  have hf : (k ^ 3 + 4 * k ^ 2 : ℤ) ≤ 2 * N + 5 * k := by exact_mod_cast h.hf
   have E3 := hn.sigma_ge (by positivity) (by positivity) hσ
   have E5 := hn.upper (by positivity) hσ
   have E6 := hn.four_sigma (by positivity) hσ hf
   have E7 := hn.c_ge
   have hks := hn.ks
   have hs2 := hn.s2
-  have hcN : c ≤ N := by
-    have h1 := hn.c_le
-    have h2 := two_G hsk
-    have h3 : (G k s : ℤ) ≤ N := by exact_mod_cast h.hG
-    have h4 : (0 : ℤ) ≤ (k - s) * u := mul_nonneg (by linarith) (by positivity)
-    have h5 : (0 : ℤ) ≤ (k - s - 2) * del k s B := mul_nonneg (by linarith) (by positivity)
-    zify; nlinarith
   -- counting below `σ`
   have cR : Nat.count R σ = s + u := by rw [← hu]; exact Nat.count_nth_of_infinite h.infR _
   set n := Nat.count B σ with hndef

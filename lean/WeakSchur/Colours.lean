@@ -1,6 +1,6 @@
 import WeakSchur.Lower
 
-/-! # Block colourings with more than two colours (Theorem 3 of the paper)
+/-! # Block colourings with more than two colours (Theorem 4 of the paper)
 
 The colours are `0, 1, …, n`, so there are `n + 1` of them. Colour `i + 1` gets a small block of
 `s i` integers near `1` and a long block `[a i, a (i+1) - 1]`; colour `0` gets the rest below `a 0`. -/
@@ -161,7 +161,7 @@ lemma blockCol_small {x : ℕ} (h1 : 1 ≤ x) (hx : x ≤ pre s n) :
   exact Nat.findGreatest_is_greatest (P := fun i => pre s i < x) (n := n) (k := i + 1)
     (by omega) (by omega) (by omega)
 
-/-- **Theorem 3.** With `n + 1` colours there is a colouring without a monochromatic solution up to
+/-- **Theorem 4.** With `n + 1` colours there is a colouring without a monochromatic solution up to
 `start k n s n - 1`, for all sizes `s i < k` of the small blocks. -/
 theorem block_colouring (hk : 1 ≤ k) (hs : ∀ i, s i < k) :
     ∃ χ : ℕ → ℕ, (∀ x, 1 ≤ x → χ x ≤ n) ∧ ¬ MonoC k (start k n s n - 1) χ := by
@@ -227,6 +227,67 @@ theorem block_colouring (hk : 1 ≤ k) (hs : ∀ i, s i < k) :
 
 end
 
+/-- Corollary 5. Three colours: with two small blocks of size `⌊k/6⌋` the bound exceeds
+`(k^4 + 5 k^3 - 8 k + 4) / 2` for every `k ≥ 24`. -/
+theorem three_colours {k : ℕ} (hk : 24 ≤ k) :
+    k ^ 4 + 5 * k ^ 3 + 4 < 2 * start k 2 (fun _ => k / 6) 2 + 8 * k := by
+  set s := k / 6 with hs
+  obtain ⟨r, hr6, hr⟩ : ∃ r < 6, k = 6 * s + r := ⟨k % 6, Nat.mod_lt _ (by omega), by omega⟩
+  obtain ⟨t, ht⟩ : ∃ t, s = t + 4 := ⟨s - 4, by omega⟩
+  have e0 : pre (fun _ => s) 0 = 0 := by simp [pre]
+  have e1 : pre (fun _ => s) 1 = s := by simp [pre]
+  have e2 : pre (fun _ => s) 2 = 2 * s := by simp [pre]
+  obtain ⟨d, hd⟩ : ∃ d, k - s = d := ⟨_, rfl⟩
+  have hd' : d = 5 * s + r := by omega
+  simp only [start, e0, e1, e2, hd]
+  have h1 := two_tri k
+  have h2 := two_tri s
+  have h3 := two_tri' d
+  set A := k * (k + 1) / 2
+  set B := s * (s + 1) / 2
+  set C := d * (d - 1) / 2
+  have h4 : 2 * C + d = d * d := by
+    rw [h3]
+    obtain ⟨m, rfl⟩ : ∃ m, d = m + 1 := ⟨d - 1, by omega⟩
+    simp only [Nat.add_sub_cancel]; ring
+  have key : 2 * (s * s + B + d * (s * 0 + B + d * (A + k * (2 * s)) + C) + C) + (d * d + d)
+      = 2 * (s * s) + s * (s + 1) + d * (s * (s + 1) + d * (k * (k + 1) + 4 * (k * s)) + d * d)
+        + d * d := by
+    rw [← h1, ← h2]; nlinarith
+  suffices k ^ 4 + 5 * k ^ 3 + 4 + (d * d + d) < 2 * (s * s) + s * (s + 1)
+      + d * (s * (s + 1) + d * (k * (k + 1) + 4 * (k * s)) + d * d) + d * d + 8 * k by omega
+  rw [hd', hr, ht]
+  -- in each residue class the difference is a polynomial in `t` with positive coefficients
+  interval_cases r
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2464 * t ^ 3 + 9992 * t ^ 2
+      + 13932 * t + 1324) (by omega)) ?_
+    ring
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2600 * t ^ 3 + 11274 * t ^ 2
+      + 17604 * t + 4208) (by omega)) ?_
+    ring
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2736 * t ^ 3 + 12614 * t ^ 2
+      + 21634 * t + 7578) (by omega)) ?_
+    ring
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2872 * t ^ 3 + 14012 * t ^ 2
+      + 26034 * t + 11464) (by omega)) ?_
+    ring
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 3008 * t ^ 3 + 15468 * t ^ 2
+      + 30816 * t + 15896) (by omega)) ?_
+    ring
+  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 3144 * t ^ 3 + 16982 * t ^ 2
+      + 35992 * t + 20904) (by omega)) ?_
+    ring
+
+/-- For every `k ≥ 24` there is a 3-colouring without a monochromatic solution that reaches beyond
+the bound `(k^4 + 5 k^3 - 8 k + 4) / 2` of Ahmed, Boza, Revuelta and Sanz. -/
+theorem three_colours_exists {k : ℕ} (hk : 24 ≤ k) :
+    ∃ N, k ^ 4 + 5 * k ^ 3 + 4 < 2 * (N + 1) + 8 * k ∧
+      ∃ χ : ℕ → ℕ, (∀ x, 1 ≤ x → χ x ≤ 2) ∧ ¬ MonoC k N χ := by
+  refine ⟨start k 2 (fun _ => k / 6) 2 - 1, ?_, block_colouring (by omega) fun _ => by omega⟩
+  have := three_colours hk
+  have h := pre_lt_start (k := k) (n := 2) (s := fun _ => k / 6) (by omega) (fun _ => by omega) 2
+  omega
+
 /-- For two colours the bound is `G_s`. -/
 example : start 20 1 (fun _ => 4) 1 = 4770 := by decide
 example : start 24 2 (fun i => if i = 0 then 3 else 4) 2 = 201092 := by decide
@@ -234,3 +295,4 @@ example : start 24 2 (fun i => if i = 0 then 3 else 4) 2 = 201092 := by decide
 end WeakSchur
 
 #print axioms WeakSchur.block_colouring
+#print axioms WeakSchur.three_colours_exists

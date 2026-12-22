@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For $k,n\ge2$ the weak Schur number $WS_k(n)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $n$ colours contains distinct integers $x_1,\dots,x_k$ of one colour whose sum is at most $N$ and has the same colour. For two colours, Ahmed, Boza, Revuelta and Sanz proved $WS_k(2)\ge\frac12(k^3+4k^2-5k+2)$ for $k\ge5$, with equality known for $k=5,6,7$. We determine $WS_k(2)$ for every $k\ge5$. Their bound is exact precisely for $5\le k\le19$; from $k=19$ on, a simpler colouring with three blocks is optimal, and $WS_k(2)=\frac9{16}k^3+\frac{11}{16}k^2+O(k)$. The same idea gives $WS_k(n)\ge\bigl(1-\frac1{2n}\bigr)^nk^{n+1}(1+o(1))$ for every fixed $n$, where the best constant we found in the literature is $\frac12$. The exact formula and the block colourings have been verified in the proof assistant Lean.
+For $k,n\ge2$ the weak Schur number $WS_k(n)$ is the least $N$ such that every colouring of $\{1,\dots,N\}$ with $n$ colours contains distinct integers $x_1,\dots,x_k$ of one colour whose sum is at most $N$ and has the same colour. For two colours, Ahmed, Boza, Revuelta and Sanz proved $WS_k(2)\ge\frac12(k^3+4k^2-5k+2)$ for $k\ge5$, with equality known for $k=5,6,7$. We determine $WS_k(2)$ for every integer $k\ge5$, and we find all optimal colourings. The bound above is exact precisely for $5\le k\le19$; from $k=19$ on, a simpler colouring with three blocks is optimal, and $WS_k(2)=\frac9{16}k^3+\frac{11}{16}k^2+O(k)$. The same idea gives $WS_k(n)\ge\bigl(1-\frac1{2n}\bigr)^nk^{n+1}-O(k^n)$ for every fixed $n$, where the best constant we found in the literature is $\frac12$, and it improves the known bound for three colours for every $k\ge24$. The results on two and three colours and the block colourings have been verified in the proof assistant Lean.
 
 \medskip\noindent\emph{Keywords:} weak Schur numbers, weakly sum-free sets, Rado numbers, formal proof.\\
 \emph{Mathematics Subject Classification:} 05D10, 05C55, 11B75.
@@ -46,47 +46,65 @@ Our main result settles the case of two colours. Let
 \begin{equation}\label{F}
 F(k)=\frac{k(k^2+2k-1)}2+(k-1)M,\qquad M=\max\Bigl\{k-1,\ \max_{0\le s\le k-1}\frac{s(k-2-2s)}2\Bigr\}.
 \end{equation}
-\begin{theorem}\label{main} $WS_k(2)=F(k)$ for every $k\ge5$.\end{theorem}
+\begin{theorem}\label{main} $WS_k(2)=F(k)$ for every integer $k\ge5$.\end{theorem}
+The theorem covers infinitely many values of $k$ with a single argument: the proof below is valid for all $k\ge5$ at once, without any upper limit and without computations for particular $k$. The condition $k\ge5$ cannot be dropped, since $F(2),F(3),F(4)=8,25,55$, whereas $WS_k(2)=9,24,52$ for $k=2,3,4$.
 
 To make the formula explicit, note that $\frac{s(k-2-2s)}2=\frac{(k-2)^2-(k-2-4s)^2}{16}$. So the inner maximum in \eqref{F} is attained at the integer $s$ nearest to $\frac{k-2}4$ and equals $\frac{(k-2)^2-\varepsilon}{16}$, where $\varepsilon=0,1,4$ according to whether $k\equiv2\pmod4$, $k$ is odd, or $4\mid k$. This is at least $k-1$ exactly for $k\ge19$, with equality for $k=19$.
 \begin{corollary}\label{cor} $WS_k(2)=\frac12(k^3+4k^2-5k+2)$ for $5\le k\le19$, and
 \[WS_k(2)=\frac{k(k^2+2k-1)}2+\frac{(k-1)\bigl((k-2)^2-\varepsilon\bigr)}{16}=\frac9{16}k^3+\frac{11}{16}k^2+O(k)\qquad(k\ge19).\]
 \end{corollary}
-Thus \eqref{old} is exact for $5\le k\le19$ and not sharp for any $k\ge20$. Some values:
-\begin{center}\small\begin{tabular}{l*{12}{r}}\toprule
+Thus \eqref{old} is exact for $5\le k\le19$ and not sharp for any $k\ge20$. The first values are:
+\begin{center}\small\setlength{\tabcolsep}{5.5pt}\begin{tabular}{l*{12}{r}}\toprule
 $k$&5&6&7&8&9&10&11&12&13&14&15&16\\
 $WS_k(2)$&101&166&253&365&505&676&881&1123&1405&1730&2101&2521\\\midrule
 $k$&17&18&19&20&21&22&23&24&25&26&27&28\\
 $WS_k(2)$&2993&3520&4105&4770&5511&6322&7206&8166&9217&10351&11571&12880\\\bottomrule
 \end{tabular}\end{center}
 
-\paragraph{Why the answer changes at $k=19$.} Two kinds of colouring compete (Figure \ref{fig}). In both, a few small integers $1,\dots,s$ are red, followed by a long blue block and a long red block. Sums of $k$ blue integers of the first blue block then start at $\frac{k(k+1)}2+ks$, where the second red block begins. Raising $s$ has two effects: the second red block starts later, which is good, but more of the $k$ summands of a red sum can be small, which is bad. The best compromise is $s\approx k/4$. For $s=1$ there is an extra gain, because a second blue block can be added at the end; for larger $s$ this is impossible, since sums of integers in the first blue block already reach that far. The extra block is worth more for small $k$, and the better choice of $s$ wins for large $k$.
+\paragraph{Optimal colourings.} Let $T=\frac{k(k+1)}2$, and for $0\le s\le k-1$ let
+\begin{equation}\label{G}
+G_s=\frac{s(s+1)}2+(k-s)(T+ks)+\binom{k-s}2=\frac{k(k^2+2k-1)}2+(k-1)\frac{s(k-2-2s)}2 .
+\end{equation}
+We call a colouring of $[1,WS_k(2)-1]$ with two colours \emph{optimal} if it contains no $k$ distinct integers of one colour together with their sum in the same colour. Two kinds of colouring matter (Figure \ref{fig}); in both, all integers that are not red are blue.
+\begin{itemize}
+\item The \emph{four-block colouring} of $[1,G_1+T-2]$: the red integers are $1$ and $T+k,\dots,G_1-1$.
+\item The \emph{three-block colouring} of $[1,G_s-1]$: the red integers are $1,\dots,s$ and $T+ks,\dots,G_s-1$.
+\end{itemize}
+\begin{theorem}\label{opt} Let $k\ge5$. Up to exchanging the two colours, the optimal colourings are exactly the following.
+\begin{enumerate}
+\item[(a)] If $5\le k\le18$: only the four-block colouring.
+\item[(b)] If $k=19$: the four-block colouring and the three-block colouring with $s=4$.
+\item[(c)] If $k\ge20$ and $4\nmid k$: only the three-block colouring with $s=\lfloor k/4\rfloor$.
+\item[(d)] If $k\ge20$ and $4\mid k$: the two three-block colourings with $s=\frac k4-1$ and $s=\frac k4$.
+\end{enumerate}
+\end{theorem}
+For example, for $k=20$ the two optimal colourings of $[1,4769]$ have the red integers $[1,4]\cup[290,4769]$ and $[1,5]\cup[310,4769]$. That the first one has no solution can be checked by hand: $20$ distinct blue integers have sum at least $5+6+\dots+24=290$, and $20$ distinct red integers have sum at least $(1+2+3+4)+(290+\dots+305)=4770$. So $WS_{20}(2)\ge4770$, while \eqref{old} gives $4751$.
 
 \begin{figure}[ht]\centering
 \begin{tabular}{@{}l@{\quad}l@{}}
-$5\le k\le19$&\seg{redc}{8mm}{$1$}\seg{bluec}{34mm}{$2$ \dots\ $T{+}k{-}1$}\seg{redc}{50mm}{$T{+}k$ \dots\ $c-1$}\seg{bluec}{28mm}{$c$ \dots\ $c{+}T{-}2$}\\[4mm]
-$k\ge19$&\seg{redc}{15mm}{$1$ \dots\ $s$}\seg{bluec}{44mm}{$s{+}1$ \dots\ $T{+}ks{-}1$}\seg{redc}{61.4mm}{$T{+}ks$ \dots\ $G_s-1$}
+$5\le k\le19$&\seg{redc}{7mm}{$1$}\seg{bluec}{31mm}{$2$ \dots\ $T{+}k{-}1$}\seg{redc}{44mm}{$T{+}k$ \dots\ $G_1-1$}\seg{bluec}{31mm}{$G_1$ \dots\ $G_1{+}T{-}2$}\\[4mm]
+$k\ge19$&\seg{redc}{14mm}{$1$ \dots\ $s$}\seg{bluec}{41mm}{$s{+}1$ \dots\ $T{+}ks{-}1$}\seg{redc}{58.1mm}{$T{+}ks$ \dots\ $G_s-1$}
 \end{tabular}
-\caption{The two extremal colourings (not to scale; red is shaded, blue is white). Here $T=\frac{k(k+1)}2$, $c=G_1$, and $G_s$ is defined in \eqref{G}. For $k=20$ and $s=4$ the lower one is $[1,4]$, $[5,289]$, $[290,4769]$, which shows $WS_{20}(2)\ge4770$, while \eqref{old} gives $4751$.}\label{fig}
+\caption{The four-block and the three-block colouring (not to scale; red is shaded, blue is white).}\label{fig}
 \end{figure}
+
+\paragraph{Why the answer changes at $k=19$.} In both colourings a few small integers $1,\dots,s$ are red, followed by a long blue block and a long red block. Sums of $k$ integers of the first blue block start at $T+ks$, where the second red block begins. Raising $s$ has two effects: the second red block starts later, which is good, but more of the $k$ summands of a red sum can be small, which is bad. By \eqref{G} the best compromise is $s\approx k/4$. For $s=1$ there is an extra gain, because a second blue block of length $T-1$ can be added at the end. For $s\ge2$ this is impossible, because sums of $k$ integers of the first blue block already reach beyond $G_s$. The gain of the extra block over $s=0$ is $(k-1)^2$ in total, that of the best $s$ is about $(k-1)(k-2)^2/16$, and the second is at least as large as the first exactly for $k\ge19$.
 
 \paragraph{More colours.} The three-block idea works for any number of colours.
 \begin{theorem}\label{many} Let $k,n\ge2$ and let $s_1,\dots,s_{n-1}$ be integers with $0\le s_i\le k-1$. Put $p_i=s_1+\dots+s_{i-1}$, $a_1=\frac{k(k+1)}2+k(s_1+\dots+s_{n-1})$ and
 \[a_{i+1}=s_ip_i+\frac{s_i(s_i+1)}2+(k-s_i)a_i+\binom{k-s_i}2\qquad(1\le i\le n-1).\]
 Then $WS_k(n)\ge a_n$. In particular, for fixed $n$ and $k\to\infty$,
-\[WS_k(n)\ge\Bigl(1-\frac1{2n}\Bigr)^nk^{n+1}(1+o(1)).\]
+\[WS_k(n)\ge\Bigl(1-\frac1{2n}\Bigr)^nk^{n+1}-O(k^n).\]
 \end{theorem}
-The general bound of Boza, Revuelta and Sanz \cite{BRS} has leading term $\frac12k^{n+1}$, and so has the bound $WS_k(3)\ge\frac12(k^4+5k^3-8k+4)$ of \cite{ABRS} for $k\ge8$. The constants in Theorem \ref{many} are $\frac9{16}=0.5625$ for $n=2$, $\frac{125}{216}\approx0.5787$ for $n=3$, and they increase to $e^{-1/2}\approx0.6065$. For three colours, the best choice of $s_1,s_2$ beats the bound of \cite{ABRS} for all $24\le k\le1000$ (checked by computer) and for all large $k$; for example $WS_{24}(3)\ge201092$, from $(s_1,s_2)=(3,4)$, compared with $200354$. By Corollary \ref{cor} the constant in Theorem \ref{many} is best possible for $n=2$.
+\begin{corollary}\label{three} $WS_k(3)>\frac12(k^4+5k^3-8k+4)$ for every $k\ge24$.\end{corollary}
+The right side is the bound of \cite{ABRS} for three colours, which holds for $k\ge8$. The general bound of Boza, Revuelta and Sanz \cite{BRS} also has leading term $\frac12k^{n+1}$. The constants in Theorem \ref{many} are $\frac9{16}=0.5625$ for $n=2$ and $\frac{125}{216}\approx0.5787$ for $n=3$, and they increase to $e^{-1/2}\approx0.6065$. By Corollary \ref{cor} the constant is best possible for $n=2$. As an example, $k=24$ and $(s_1,s_2)=(3,4)$ give $WS_{24}(3)\ge201092$, compared with $200354$ from \cite{ABRS}.
 
-\paragraph{Idea of the proof.} The lower bounds are the colourings above. For the upper bound, suppose $[1,N]$ is coloured without a solution. If $P$ is a set of $k-1$ red integers and $x\notin P$ is red, then $x+\sum P$ is blue; and similarly with the colours exchanged. So adding the sum of $k-1$ integers of one colour to another integer of that colour changes the colour. Doing this first with red and then with blue integers, in two different ways that lead to the same total, gives a contradiction (Lemma \ref{ex}). This works whenever that total is at most $N$. If both colours are well represented among the small integers, the total is far below $N$. The only colourings for which it is not are close to the extremal ones: one colour has only $s$ small integers with $s$ of moderate size, and its next integers are about as large as they can be. In that case the other colour contains almost all integers up to that point, so its sums are very flexible, and we show that the sum of the $k$ smallest red integers is also a sum of $k$ blue integers. It can then have neither colour.
+\paragraph{Idea of the proof.} The lower bounds are the colourings above. For the upper bound, suppose that $N\ge F(k)-1$ and that $[1,N]$ is coloured without a solution. If $P$ is a set of $k-1$ red integers and $x\notin P$ is red, then $x+\sum P$ is blue; and similarly with the colours exchanged. So adding the sum of $k-1$ integers of one colour to another integer of that colour changes the colour. Doing this first with red and then with blue integers, in two different ways that lead to the same total, gives a contradiction (Lemma \ref{ex}). This works whenever that total is at most $N$. If both colours are well represented among the small integers, the total is far below $N$. The only colourings for which it is not are close to the extremal ones: one colour has only $s$ small integers with $s$ of moderate size, and its next integers are about as large as they can be. In that case the other colour contains almost all integers up to that point, so its sums are very flexible, and we show that the sum $c$ of the $k$ smallest red integers is also a sum of $k$ blue integers. If $c\le N$, then $c$ can have neither colour. If $c>N$, all our estimates must be equalities, and this forces the colouring to be one of those in Theorem \ref{opt} and $N=F(k)-1$.
 
-\paragraph{Formal verification.} Theorem \ref{main}, Corollary \ref{cor} (without the asymptotic form) and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} have been formally verified in Lean 4; see Section \ref{lean}. The written proof below is complete and does not depend on a computer.
+\paragraph{Formal verification.} Theorems \ref{main} and \ref{opt}, Corollaries \ref{cor} (except for the asymptotic form) and \ref{three}, and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} have been verified in Lean 4, for all $k$ in the stated ranges; see Section \ref{lean}. The written proof below is complete and does not depend on a computer.
 
 \section{Lower bounds}\label{low}
-Throughout, $T=\frac{k(k+1)}2$, $\s X$ is the sum of a finite set $X$ of integers, and $[a,b]$ is an interval of integers. A colouring of $[1,N]$ is \emph{good} if no $k$ distinct integers of one colour have a sum that is at most $N$ and has that colour. So $WS_k(n)>N$ if and only if $[1,N]$ has a good colouring with $n$ colours. For $0\le s\le k-1$ let
-\begin{equation}\label{G}
-G_s=\frac{s(s+1)}2+(k-s)(T+ks)+\binom{k-s}2=\frac{k(k^2+2k-1)}2+(k-1)\frac{s(k-2-2s)}2 .
-\end{equation}
+Throughout, $T=\frac{k(k+1)}2$, $\s X$ is the sum of a finite set $X$ of integers, $[a,b]$ is an interval of integers, and $G_s$ is defined in \eqref{G}. A colouring of $[1,N]$ is \emph{good} if no $k$ distinct integers of one colour have a sum that is at most $N$ and has that colour. So $WS_k(n)>N$ if and only if $[1,N]$ has a good colouring with $n$ colours, and the optimal colourings are the good colourings of $[1,WS_k(2)-1]$ with two colours.
 
 \begin{proof}[Proof of the first part of Theorem \ref{many}]
 Let $p=s_1+\dots+s_{n-1}$. Give colour $0$ to $[p+1,a_1-1]$, and for $1\le i\le n-1$ give colour $i$ to the small block $[p_i+1,p_i+s_i]$ and to the long block $[a_i,a_{i+1}-1]$. Since $p<a_1\le a_2\le\dots\le a_n$, this colours $[1,a_n-1]$. The sum of $k$ distinct integers of colour $0$ is at least $(p+1)+\dots+(p+k)=T+kp=a_1$, so it does not have colour $0$. Among $k$ distinct integers of colour $i\ge1$ at most $s_i$ are in the small block, and all others are at least $a_i$, which is larger than every element of the small block. So their sum is at least
@@ -94,19 +112,37 @@ Let $p=s_1+\dots+s_{n-1}$. Give colour $0$ to $[p+1,a_1-1]$, and for $1\le i\le 
 and it does not have colour $i$. The colouring is good.
 \end{proof}
 \begin{proof}[Proof of the second part]
-Take $s_i=\lfloor k/2n\rfloor$ for all $i$. Then $a_1=\bigl(\frac12+\frac{n-1}{2n}\bigr)k^2+O(k)=\bigl(1-\frac1{2n}\bigr)k^2+O(k)$ and $a_{i+1}=\bigl(1-\frac1{2n}\bigr)k\,a_i+O(k^{i+1})$, which gives the claim. No other choice $s_i\sim\sigma_ik$ gives a larger constant: the leading coefficient is $\bigl(\frac12+\sum\sigma_i\bigr)\prod(1-\sigma_i)$, a product of $n$ nonnegative factors with sum $n-\frac12$, hence at most $\bigl(1-\frac1{2n}\bigr)^n$.
+Take $s_i=\lfloor k/2n\rfloor$ for all $i$. Then $a_1=\bigl(\frac12+\frac{n-1}{2n}\bigr)k^2+O(k)=\bigl(1-\frac1{2n}\bigr)k^2+O(k)$ and $a_{i+1}=\bigl(1-\frac1{2n}\bigr)k\,a_i+O(k^{i+1})$, so $a_i=\bigl(1-\frac1{2n}\bigr)^ik^{i+1}+O(k^i)$ by induction. (No choice with $s_i=\theta_ik+O(1)$ and fixed $\theta_i\in[0,1]$ gives a larger constant: the coefficient of $k^{n+1}$ is then $\bigl(\frac12+\sum\theta_i\bigr)\prod(1-\theta_i)$, a product of $n$ nonnegative factors with sum $n-\frac12$, hence at most $\bigl(1-\frac1{2n}\bigr)^n$ by the inequality between the arithmetic and the geometric mean.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{three}]
+Take $n=3$ and $s_1=s_2=s=\lfloor k/6\rfloor$. Then
+\[2a_3=k^4+(2s+2)k^3-(7s^2+5s)k^2+(4s^3+5s^2+s-1)k-2s^3+2s^2+2s .\]
+Write $k=6s+\rho$ with $0\le\rho\le5$ and $s=t+4$ with $t\ge0$. Then $2a_3-(k^4+5k^3-8k+4)$ is a polynomial in $t$ of degree $4$ with the following coefficients.
+\begin{center}\small\begin{tabular}{c*{5}{r}}\toprule
+$\rho$&$t^4$&$t^3$&$t^2$&$t$&$1$\\\midrule
+0&204&2464&9992&13932&1324\\
+1&204&2600&11274&17604&4208\\
+2&204&2736&12614&21634&7578\\
+3&204&2872&14012&26034&11464\\
+4&204&3008&15468&30816&15896\\
+5&204&3144&16982&35992&20904\\\bottomrule
+\end{tabular}\end{center}
+All of them are positive, and $t\ge0$, so the difference is positive for every $k\ge24$.
 \end{proof}
 
 \begin{proof}[Proof of $WS_k(2)\ge F(k)$]
-For $n=2$ and $s_1=s$, Theorem \ref{many} says $WS_k(2)\ge G_s$. It remains to show $WS_k(2)\ge G_1+T-1=\frac{k(k^2+2k-1)}2+(k-1)^2$ for $k\ge5$; this is \eqref{old}, and we include the short proof for completeness. Let $c=G_1$. Colour $\{1\}\cup[T+k,\,c-1]$ red and $[2,\,T+k-1]\cup[c,\,c+T-2]$ blue. As above, sums of $k$ red integers are at least $c$, hence blue or too large. The sum of $k$ integers of $[2,T+k-1]$ is at least $T+k$ and at most $k(T+k)-T=c-\frac{(k-1)(k-4)}2<c$, hence red. If a blue integer $\ge c$ is used, the sum is at least $c+2+\dots+k=c+T-1$, which is too large.
+For $n=2$ and $s_1=s$, Theorem \ref{many} says $WS_k(2)\ge G_s$, and its proof gives the three-block colouring. It remains to show that the four-block colouring is good; this gives $WS_k(2)\ge G_1+T-1=\frac{k(k^2+2k-1)}2+(k-1)^2$ for $k\ge5$. This is \eqref{old}, and we include the short proof for completeness. As above, sums of $k$ distinct red integers are at least $G_1$, hence blue or too large. The sum of $k$ distinct integers of $[2,T+k-1]$ is at least $T+k$ and at most $k(T+k)-T=G_1-\frac{(k-1)(k-4)}2<G_1$, hence red. If a blue integer $\ge G_1$ is used, the sum is at least $G_1+2+\dots+k=G_1+T-1$, which is too large.
 \end{proof}
 
 \section{Upper bound: preparations}\label{prep}
-Let $k\ge5$, $N=F(k)$, and suppose that $[1,N]$ has a good colouring with two colours. We derive a contradiction. By \eqref{F} and \eqref{G},
+Let $k\ge5$, let $N$ be any integer with $N\ge F(k)-1$, and suppose that $[1,N]$ has a good colouring with two colours. We show that then $N=F(k)-1$ and that the colouring is one of those in Theorem \ref{opt}. This proves the upper bound $WS_k(2)\le F(k)$ and Theorem \ref{opt} at the same time.
+
+By \eqref{F} and \eqref{G},
 \begin{equation}\label{NG}
-N-G_s=(k-1)\mu_s,\qquad \mu_s=M-\tfrac12s(k-2-2s)\ge0\qquad(0\le s\le k-1).
+N+1-G_s\ge(k-1)\mu_s,\qquad \mu_s=M-\tfrac12s(k-2-2s)\ge0\qquad(0\le s\le k-1).
 \end{equation}
-Since $M\ge k-1$, we also have $2N\ge k^3+4k^2-5k+2$. This is all we use about $N$.
+Since $M\ge k-1$, we also have $2N\ge k^3+4k^2-5k$. These two facts are all we use about $N$.
 
 \begin{lemma}[Exchange]\label{ex}
 Let $\{C,C'\}$ be the two colour classes. There are no $x\in C$, $Z\subset C\setminus\{x\}$ and $Q,Y\subset C'$ with $|Z|=|Q|=k-1$ and $|Y|=k$ such that
@@ -126,9 +162,9 @@ $\ell_j=r_{s+j}$&&the red integers above $b_k$\\
 $u=\#\{j:\ell_j<\sigma\}$&&how many of them are below $\sigma$\\
 $g=b_{k+1}-b_k$&&the gap after $b_k$\\\bottomrule
 \end{tabular}\end{center}
-The formula for $\sigma$ holds because the $b_i$ with $i\le k$ and the $r_i$ with $i\le s$ are the integers $1,\dots,k+s$. Note that $r_i-i$ is the number of blue integers below $r_i$, that $\Delta\ge0$, and that $\beta\ge1+\dots+(k-1)=\frac{k(k-1)}2\ge2k-1$. As $\sigma\le T+k(k-1)=\frac{3k^2-k}2\le N$, we have $\sigma\in\R$. In particular $\ell_1\le\sigma$.
+The formula for $\sigma$ holds because the $b_i$ with $i\le k$ and the $r_i$ with $i\le s$ are the integers $1,\dots,k+s$. Note that $r_i-i$ is the number of blue integers below $r_i$, that $\Delta\ge0$, and that $\beta\ge1+\dots+(k-1)=\frac{k(k-1)}2\ge2k$. As $\sigma\le T+k(k-1)=\frac{3k^2-k}2\le N$, we have $\sigma\in\R$. In particular $\ell_1\le\sigma$.
 
-In the extremal colourings $\Delta=0$, $u=0$ and $\ell_j=\sigma+j-1$, and then $c=G_s$. The next lemma measures the distance from this situation.
+In the three-block and four-block colourings $\Delta=0$, $u=0$ and $\ell_j=\sigma+j-1$ for $j\le k-s$, and then $c=G_s$. The next lemma measures the distance from this situation.
 
 \begin{lemma}\label{list} Let $g\le k-s+1$.
 \begin{enumerate}
@@ -186,45 +222,52 @@ Let $a$ blue and $\rho$ red integers lie in $(p+1,b_k]$. By the choice of $p$, e
 if $g=1$:&$x=\ell_1$,&$Q=K\setminus\{p+1\}$,&$Y=(K\setminus\{p\})\cup\{\ell_1-1\}$;\\
 if $g\ge2$:&$x=b_k+g-1=\ell_{g-1}$,&$Q=K\setminus\{p\}$,&$Y=(K\setminus\{p+1\})\cup\{b_{k+1}\}$.
 \end{tabular}\end{center}
-If $g=1$, then $b_k+1$ is blue, so $\ell_1-1>b_k$, and $\ell_1-1$ is blue. In both cases $x\in\R$, $Q,Y\subset\B$ and $x+\s Q=\s Y$. Let $Z$ consist of the $k-1$ smallest elements of $\R\setminus\{x,\s Y\}$. Then $x+\s Z>b_k\ge\max Q$. Since $x\in\{r_1,\dots,r_k\}$, the sum $\s Z+\s Y$ equals $c-x+\s Y$ if $\s Y\notin\{r_1,\dots,r_k\}$, and $c-x+r_{k+1}$ otherwise. So Lemma \ref{ex} and Lemma \ref{list}(i) give
+If $g=1$, then $b_k+1$ is blue, so $\ell_1-1>b_k$, and $\ell_1-1$ is blue. In both cases $x\in\R$, $Q,Y\subset\B$ and $x+\s Q=\s Y$. Let $Z$ consist of the $k-1$ smallest elements of $\R\setminus\{x,\s Y\}$. Then $x+\s Z>b_k\ge\max Q$. Since $x\in\{r_1,\dots,r_k\}$, the sum $\s Z+\s Y$ equals $c-x+\s Y$ if $\s Y\notin\{r_1,\dots,r_k\}$, and $c-x+r_{k+1}$ otherwise. By Lemma \ref{ex}, $\s Z+\s Y\ge N+1$. So Lemma \ref{list}(i) gives
 \begin{equation}\label{tau}
-N<c+\max\{\s Q,\ \sigma+k-x\},\qquad \s Q=\begin{cases}\sigma-p-1&(g=1)\\ \sigma-p&(g\ge2).\end{cases}
+N+1\le c+\max\{\s Q,\ \sigma+k-x\},\qquad \s Q=\begin{cases}\sigma-p-1&(g=1)\\ \sigma-p&(g\ge2).\end{cases}
 \end{equation}
-In words: $c$ is close to $N$. Since $N\ge G_s$, Lemma \ref{list}(ii) now shows that the colouring is close to extremal. The details depend on $s$ and $g$.
+In words: $c$ is not much smaller than $N$. Since $N+1\ge G_s$, Lemma \ref{list}(ii) now shows that the colouring is close to extremal. The details depend on $s$ and $g$.
 
-\emph{3a: $s=k-1$.} Then $g\le2$, $x=\ell_1$ and $c=\sum_{i\le s}r_i+\ell_1$. As $\ell_1\le\sigma$ and $k\le\sigma$, \eqref{tau} gives $N<\sum_{i\le s}r_i+2\sigma=k(2k-1)+\sigma\le\frac{7k^2-3k}2$. But $2N-7k^2+3k\ge k^3-3k^2-2k+2>0$ for $k\ge5$.
+\emph{3a: $s=k-1$.} Then $g\le2$, $x=\ell_1$ and $c=\sum_{i\le s}r_i+\ell_1$. As $\ell_1\le\sigma$ and $k\le\sigma$, \eqref{tau} gives $N+1\le\sum_{i\le s}r_i+2\sigma=k(2k-1)+\sigma\le\frac{7k^2-3k}2$. But $2(N+1)-7k^2+3k\ge k^3-3k^2-2k+2>0$ for $k\ge5$, a contradiction.
 
-\emph{3b: $s\le k-2$, $g\ge3$.} By Lemma \ref{list}(ii), $c\le G_s-2(\beta-1)$. Here $\s Q=\beta+b_k-p\le\beta+k+s-1\le\beta+2k-3$ and $\sigma+k-x=\beta+k-g+1\le\beta+k-2$. So \eqref{tau} gives $N<G_s-\beta+2k-1\le G_s\le N$, a contradiction.
+\emph{3b: $s\le k-2$, $g\ge3$.} By Lemma \ref{list}(ii), $c\le G_s-2(\beta-1)$. Here $\s Q=\beta+b_k-p\le\beta+k+s-1\le\beta+2k-3$ and $\sigma+k-x=\beta+k-g+1\le\beta+k-2$. So \eqref{tau} gives $N+1\le G_s-\beta+2k-1<G_s$, a contradiction.
 
 \emph{3c: $s\le k-2$, $g=2$.} By Lemma \ref{list}(ii) with $v=2$,
 \begin{equation}\label{c2}c\le G_s-(k-s-2)\Delta-(\beta-1)-(k-s-1)(u-1),\end{equation}
-where $u\ge1$. Moreover $\s Q=\beta+b_k-p$ and $\sigma+k-x=\beta+k-1$. If $s=k-2$, then $b_k-p\le2k-3$, and \eqref{tau} gives $N<G_s+2k-2$, whereas $N-G_{k-2}\ge(k-1)^2\ge2k-2$. If $s\le k-3$, then $b_k-p\le\Delta+1$ by \eqref{p}, so the maximum in \eqref{tau} is at most $\beta+\Delta+k-1$, and
+where $u\ge1$. Moreover $\s Q=\beta+b_k-p$ and $\sigma+k-x=\beta+k-1$. If $s=k-2$, then $b_k-p\le2k-3$, and \eqref{tau} gives $N+1\le G_s+2k-2$, whereas $N+1-G_{k-2}\ge(k-1)^2>2k-2$. If $s\le k-3$, then $b_k-p\le\Delta+1$ by \eqref{p}, so the maximum in \eqref{tau} is at most $\beta+\Delta+k-1$, and
 \begin{equation}\label{g2}
-(N-G_s)+(k-s-3)\Delta+(k-s-1)(u-1)\le k-1 .
+(N+1-G_s)+(k-s-3)\Delta+(k-s-1)(u-1)\le k .
 \end{equation}
-Hence $\mu_s\le1$ by \eqref{NG}. Since $M\ge k-1$, we have $\mu_0\ge k-1$, $\mu_1\ge\frac{k+2}2$, $\mu_2\ge5$, and $\mu_s\ge k-1$ if $2s\ge k-2$. So $3\le s\le\frac{k-3}2$ and $k\ge9$, and then \eqref{g2} gives $u\le2$ and $\Delta\le2$.
+Hence $\mu_s\le\frac k{k-1}<2$ by \eqref{NG}. Since $M\ge k-1$, we have $\mu_0\ge k-1$, $\mu_1\ge\frac{k+2}2$, $\mu_2\ge5$, and $\mu_s\ge k-1$ if $2s\ge k-2$. So $3\le s\le\frac{k-3}2$ and $k\ge9$. Then $k-s-1\ge\frac{k+1}2$ and $k-s-3\ge\frac{k-3}2$, and \eqref{g2} gives $u-1\le\frac{2k}{k+1}<2$ and $\Delta\le\frac{2k}{k-3}\le3$, that is, $u\le2$ and $\Delta\le3$.
 
 \emph{3d: $s\le k-2$, $g=1$.} By Lemma \ref{list}(ii) with $v=2$, and $d_1=\sigma-\ell_1$,
 \[c\le G_s-(k-s-2)\Delta-(k-s-1)u-(\sigma-\ell_1).\]
-With \eqref{tau}, $N<G_s-(k-s-2)\Delta-(k-s-1)u+\max\{\ell_1-p-1,k\}$. If $s=k-2$, this gives $N<G_s+\sigma$, whereas $N-G_{k-2}\ge(k-1)\bigl(k-1+\frac{(k-2)^2}2\bigr)\ge T+k(k-2)\ge\sigma$. If $s\le k-3$, use $\ell_1-p-1\le(\sigma-b_k)+\Delta=\beta+\Delta$, which follows from \eqref{p}, and $k\le\beta$ to get $(N-G_s)+(k-s-3)\Delta+(k-s-1)u\le\beta-1$, that is,
+With \eqref{tau}, $N+1\le G_s-(k-s-2)\Delta-(k-s-1)u+\max\{\ell_1-p-1,k\}$. If $s=k-2$, this gives $N+1\le G_s+\sigma$. But then $N+1-G_{k-2}\ge(k-1)\bigl(k-1+\frac{(k-2)^2}2\bigr)=T+k(k-2)+\frac{(k-1)(k^2-5k+2)}2>\sigma$, a contradiction. If $s\le k-3$, use $\ell_1-p-1\le(\sigma-b_k)+\Delta=\beta+\Delta$, which follows from \eqref{p}, and $k\le\beta$ to get $(N+1-G_s)+(k-s-3)\Delta+(k-s-1)u\le\beta$. With \eqref{NG} and $\beta=(k-1)(\frac k2+s)-\Delta$ this gives
 \begin{equation}\label{g1}
-(k-s-2)\Delta+(k-s-1)u\le(k-1)\bigl(\tfrac k2+s-\mu_s\bigr)-1 .
+(k-s-2)\Delta+(k-s-1)u\le(k-1)\bigl(\tfrac k2+s-\mu_s\bigr) .
 \end{equation}
-So $\mu_s<\frac k2+s$. This excludes $s=0$, because $\mu_0\ge k-1$, and $s=1$, because $\mu_1\ge\frac k2+1$. It also excludes $2s\ge k-2$, because then
-\[\mu_s-\frac k2-s\ge k-1-\frac{s(k-2-2s)}2-\frac k2-s=\frac{(2s-k+2)(s-1)}2\ge0 .\]
-Hence $2\le s\le\frac{k-3}2$.
+So $\mu_s\le\frac k2+s$. This excludes $s=0$, because $\mu_0\ge k-1>\frac k2$. For $s=1$ we have $\mu_1\ge k-1-\frac{k-4}2=\frac k2+1$, so equality holds and $\Delta=u=0$. If $2s\ge k-2$, then $s\ge2$ and
+\[\mu_s-\frac k2-s\ge k-1-\frac{s(k-2-2s)}2-\frac k2-s=\frac{(2s-k+2)(s-1)}2\ge0 ,\]
+so again equality holds, which means $2s=k-2$ and $\Delta=u=0$.
+
+\paragraph{Summary.} In all cases that did not lead to a contradiction, $s\le k-3$ and one of the following holds:
+\begin{enumerate}
+\item[(A)] $s=1$ and $\Delta=u=0$;
+\item[(B)] $2s=k-2\ge4$ and $\Delta=u=0$;
+\item[(C)] $2\le s\le\frac{k-3}2$, and we are in 3c (with $s\ge3$, $k\ge9$, $1\le u\le2$ and $\Delta\le3$) or in 3d (with \eqref{g1}).
+\end{enumerate}
 
 \section{Upper bound: the near-extremal case}\label{near}
-Only 3c and 3d with $2\le s\le\frac{k-3}2$ remain; so $k\ge7$. Put $\kappa=k-s-2\ge\frac{k-1}2$. The plan is as follows. Below $\sigma$, all but a few integers are blue. Therefore the sums of $k$ distinct blue integers below $\sigma$ fill a long interval, and we show that $c$ lies in it. Then $c$ is a sum of $k$ red integers and also a sum of $k$ blue integers, which is impossible.
+In this section we assume (C); so $k\ge7$. Put $\kappa=k-s-2\ge\frac{k-1}2$. The plan is as follows. Below $\sigma$, all but a few integers are blue. Therefore the sums of $k$ distinct blue integers below $\sigma$ fill a long interval, and we show that $c$ lies in it. So $c$ is a sum of $k$ distinct red integers and also a sum of $k$ distinct blue integers. This is impossible if $c\le N$, and $c>N$ will turn out to be possible only for a three-block colouring.
 
 \paragraph{Bounds on $u$ and $\Delta$.} We have
 \begin{equation}\label{c}
 c\le G_s-(k-s)u-\kappa\Delta ,
 \end{equation}
 \begin{equation}\label{lam}
-\kappa\Delta+(k-s-1)u\le\begin{cases}(k-1)(\frac k2-3)-1&(s=2),\\(k-1)(\frac k2+s)-1&(s\ge3).\end{cases}
+\kappa\Delta+(k-s-1)u\le\begin{cases}(k-1)(\frac k2-3)&(s=2),\\(k-1)(\frac k2+s)&(s\ge3).\end{cases}
 \end{equation}
-For $g=1$, \eqref{c} is Lemma \ref{list}(ii) with $v=1$, and \eqref{lam} is \eqref{g1} with $\mu_2\ge5$ and $\mu_s\ge0$. For $g=2$ we have $s\ge3$, $k\ge9$ and $u,\Delta\le2$. Then \eqref{c} follows from \eqref{c2} because $\beta-1\ge u+k-s-1$, and the left side of \eqref{lam} is at most $4(k-s)-6\le4k-18$, which is less than the right side.
+For $g=1$, \eqref{c} is Lemma \ref{list}(ii) with $v=1$, and \eqref{lam} is \eqref{g1} with $\mu_2\ge5$ and $\mu_s\ge0$. For $g=2$ we have $s\ge3$, $k\ge9$, $u\le2$ and $\Delta\le3$. Then \eqref{c} follows from \eqref{c2} because $\beta-1\ge2k-1\ge u+k-s-1$, and the left side of \eqref{lam} is at most $3(k-s-2)+2(k-s-1)\le5k-23$, which is less than the right side.
 
 As $\frac s{k-s-1}\le\frac{s+2}{\kappa}\le\frac{k+1}{k-1}$, \eqref{lam} implies
 \begin{equation}\label{a}
@@ -233,7 +276,7 @@ As $\frac s{k-s-1}\le\frac{s+2}{\kappa}\le\frac{k+1}{k-1}$, \eqref{lam} implies
 \begin{equation}\label{b}
 2\Delta+5u\le\begin{cases}\frac52(k-3)&(s=2),\\5(k+2s)&(s\ge3).\end{cases}
 \end{equation}
-For $s=2$ this uses $\frac{k^2-7k+4}{k-4}\le k-3$. Let $h=s+u$. We claim
+For $s=2$ this uses $\frac{(k-1)(k-6)}{k-4}\le k-3$. Let $h=s+u$. We claim
 \begin{equation}\label{sig}
 2\sigma\ge5h+4k-2 .
 \end{equation}
@@ -251,38 +294,70 @@ S_-+(2h+2k-1)\ \le\ c\ \le\ S_++(2\sigma-2h-2k+1).
 \[s(T+ks)-(s+2)\Delta-su-(k^2-ks+s^2+3s).\]
 For $s=2$ this is at least $7k-10-2(k-3)>0$ by \eqref{a}. For $s\ge3$ it is, by \eqref{a}, at least $(s-1)T+(k-1)s^2-4s-k^2$, which increases with $s$ and equals $10k-21>0$ at $s=3$.
 
-\emph{Lower estimate.} $S_-=\sigma-b_k-b_{k-1}\le\sigma-(k+s)-(k-1)$, so it suffices that $c\ge\sigma+s+2u$. In \eqref{tau} the maximum is at most $2\sigma$, so $c>N-2\sigma$. Now $\sigma\le T+\frac{k(k-3)}2=k^2-k$, hence $N\ge4\sigma$, and $c>2\sigma\ge\sigma+s+2u$ by \eqref{sig}.
+\emph{Lower estimate.} $S_-=\sigma-b_k-b_{k-1}\le\sigma-(k+s)-(k-1)$, so it suffices that $c\ge\sigma+s+2u$. In \eqref{tau} the maximum is at most $2\sigma$, so $c\ge N+1-2\sigma$. Now $\sigma\le T+\frac{k(k-3)}2=k^2-k$, hence $2(N+1)-8\sigma\ge k^3-4k^2+3k+2>0$, and $c\ge2\sigma\ge\sigma+s+2u$ by \eqref{sig}.
 
 \paragraph{Choosing $k-2$ summands.} Start with the $k-2$ smallest elements of $S$ and repeatedly replace one chosen element by the next larger element of $S$, always picking one whose successor in $S$ is not already chosen, until the $k-2$ largest are reached. Two consecutive elements of $S$ differ by at most $h+1$, so each step increases the sum by at most $h+1$. By \eqref{sig}, the interval $[2h+2k-1,\,2\sigma-2h-2k+1]$ contains $2\sigma-4h-4k+3\ge h+1$ integers. So by \eqref{win} some set $E\subset S$ with $|E|=k-2$ occurs for which
 \[t=c-\s E\in[2h+2k-1,\ 2\sigma-2h-2k+1].\]
 
-\paragraph{Choosing the last two summands.} The number of pairs $\{y,t-y\}$ with $1\le y<t-y\le\sigma-1$ is $\lfloor\frac{t-1}2\rfloor$ if $t\le\sigma$ and $\sigma-1-\lfloor\frac t2\rfloor$ if $t>\sigma$; in both cases it is at least $h+k-1$. The pairs are disjoint, so at most $h+(k-2)$ of them meet $H\cup E$. Hence some pair lies in $S\setminus E$, and $c$ is the sum of the $k$ distinct blue integers in $E\cup\{y,t-y\}$. So $c$ is red. But $c=r_1+\dots+r_k\le G_s\le N$ by \eqref{c}, so $c$ is also blue. This contradiction proves Theorem \ref{main}.\qed
+\paragraph{Choosing the last two summands.} The number of pairs $\{y,t-y\}$ with $1\le y<t-y\le\sigma-1$ is $\lfloor\frac{t-1}2\rfloor$ if $t\le\sigma$ and $\sigma-1-\lfloor\frac t2\rfloor$ if $t>\sigma$; in both cases it is at least $h+k-1$. The pairs are disjoint, so at most $h+(k-2)$ of them meet $H\cup E$. Hence some pair lies in $S\setminus E$, and $c$ is the sum of the $k$ distinct blue integers in $E\cup\{y,t-y\}$.
+
+\paragraph{Conclusion.} If $c\le N$, then $c$ is blue as a sum of $k$ distinct red integers, and red as a sum of $k$ distinct blue integers, a contradiction. So $c\ge N+1$, and by \eqref{c} and \eqref{NG}
+\[N+1\le c\le G_s-(k-s)u-\kappa\Delta\le G_s\le N+1 .\]
+Hence $u=\Delta=0$ and $N+1=G_s$. Since $G_s\le F(k)\le N+1$, we also get $N+1=F(k)$.
+
+\section{End of the proof}\label{end}
+\begin{lemma}\label{fill} Let $a\le b$ be integers with $b-a+1\ge k$. The sums of $k$ distinct elements of $[a,b]$ are exactly the integers from $ka+\binom k2$ to $kb-\binom k2$.
+\end{lemma}
+\begin{proof} The least and the greatest sum are $a+(a+1)+\dots+(a+k-1)$ and $b+(b-1)+\dots+(b-k+1)$. If a set of $k$ elements is not $\{b-k+1,\dots,b\}$, it has an element $x<b$ with $x+1$ not in the set; replacing $x$ by $x+1$ increases the sum by $1$. So every value in between occurs.\end{proof}
+
+In each of the remaining cases (A), (B) and (C) we know that $\Delta=u=0$. This means that $1,\dots,s$ are red, that $s+1,\dots,\sigma-1$ are blue, and that $\sigma=T+ks$. By Lemma \ref{fill}, the sums of $k$ distinct integers of $[s+1,\sigma-1]$ are the integers in $[\sigma,\,k\sigma-T]$, so
+\begin{equation}\label{red}
+\text{every integer in }[\sigma,\,k\sigma-T]\text{ that is at most }N\text{ is red.}
+\end{equation}
+
+\emph{Case (B)} is impossible: by \eqref{c}, which holds here by Lemma \ref{list}(ii), $c\le G_s=\frac{k(k^2+2k-1)}2$, and $N+1-G_s\ge(k-1)\mu_s>0$, so $c\le N$. Also $c\ge\ell_1=\sigma$, and since $\sigma=k^2-\frac k2$ we have $k\sigma-T=k^3-k^2-\frac k2\ge G_s\ge c$ for $k\ge4$. So $c$ is red by \eqref{red}. But $c$ is a sum of $k$ distinct red integers, so it is blue.
+
+\emph{Case (C).} By Section \ref{near}, $N+1=G_s=F(k)$. Here
+\[k\sigma-T-G_s=\Bigl[(s-1)T-\frac{(k-s)(k-s-1)}2\Bigr]+\Bigl[ks^2-\frac{s(s+1)}2\Bigr]\ge0,\]
+because $s\ge2$. By \eqref{red} all integers in $[\sigma,N]$ are red, and the colouring is the three-block colouring. The condition $G_s=F(k)$ says that $\frac{s(k-2-2s)}2=M$. As explained after Theorem \ref{main}, this requires $k\ge19$ and that $s$ is an integer nearest to $\frac{k-2}4$, that is, $\frac k4-1\le s\le\frac k4$. There is exactly one such $s$ if $4\nmid k$, namely $\lfloor k/4\rfloor$, and there are two if $4\mid k$.
+
+\emph{Case (A).} Now $s=1$ and $\sigma=T+k$. The inequality before \eqref{g1} says $N+1-G_1\le\beta=(k-1)(\frac k2+1)=T-1$, and \eqref{NG} says $N+1-G_1\ge(k-1)\mu_1\ge(k-1)(\frac k2+1)=T-1$. So $N+1=G_1+T-1=\frac{k(k^2+2k-1)}2+(k-1)^2\le F(k)\le N+1$. Hence $N+1=F(k)$ and $M=k-1$, which means $k\le19$. It remains to determine the colours of the integers in $[\sigma,N]$.
+\begin{itemize}
+\item By \eqref{red}, $[\sigma,k\sigma-T]$ is red. Here $k\sigma-T=G_1-\frac{(k-1)(k-4)}2$, which is less than $G_1$.
+\item $[G_1,N]$ is blue. By Lemma \ref{fill}, the sums $1+y_2+\dots+y_k$ with distinct $y_i$ in the red interval $[\sigma,k\sigma-T]$ are all integers from $1+(k-1)\sigma+\binom{k-1}2=G_1$ to $1+(k-1)(k\sigma-T)-\binom{k-1}2$, and the last number is larger than $N=G_1+T-2$ (it is at least $4(k\sigma-T)-\binom{k-1}2$, and $k\sigma-T>\frac12G_1+T$).
+\item The integers $y$ with $k\sigma-T<y<G_1$ are red. Otherwise $y$ and $2,3,\dots,k$ are $k$ distinct blue integers with sum $y+T-1\le G_1+T-2=N$, so $y+T-1$ is red. But $y+T-1\ge k\sigma=G_1+T-\frac{(k-1)(k-4)}2\ge G_1$, so $y+T-1$ is blue by the previous item, a contradiction.
+\end{itemize}
+So the colouring is the four-block colouring, and $k\le19$.
+
+This shows that a good colouring of $[1,N]$ with $N\ge F(k)-1$ exists only for $N=F(k)-1$, which proves $WS_k(2)\le F(k)$ and, with Section \ref{low}, Theorem \ref{main}. It also shows that every optimal colouring is one of those listed in Theorem \ref{opt}. Conversely, the listed colourings are good by Section \ref{low}, and they are colourings of $[1,F(k)-1]$ because $G_1+T-1=F(k)$ for $5\le k\le19$ and $G_s=F(k)$ for $k\ge19$ and $\frac k4-1\le s\le\frac k4$. This proves Theorem \ref{opt}.\qed
 
 \section{Formal proof and computer checks}\label{lean}
-Theorem \ref{main}, the closed forms in Corollary \ref{cor} and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} are formalised in Lean~4 \cite{Lean} (version 4.37.1) with the library Mathlib \cite{Mathlib}. The code is available at
+Theorems \ref{main} and \ref{opt}, the closed forms in Corollary \ref{cor}, Corollary \ref{three} and the inequality $WS_k(n)\ge a_n$ of Theorem \ref{many} are formalised in Lean~4 \cite{Lean} (version 4.37.1) with the library Mathlib \cite{Mathlib}. The code is available at
 \begin{center}\url{https://github.com/Not-Faizyab/weak-schur-2-colour}.\end{center}
 It has no gaps and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The main statement is
 \begin{center}\small\begin{tabular}{l}
 \texttt{theorem two\_colour\_weak\_schur \{k : Nat\} (hk : 5 <= k) :}\\
 \texttt{\ \ IsLeast \{N | forall c : Nat -> Bool, Mono k N c\} (F k)}
 \end{tabular}\end{center}
-where \texttt{Mono k N c} says that some set of $k$ positive integers has sum at most $N$ and all its elements have the same colour under $c$ as the sum. The formal proofs of both theorems were also accepted by the independent checker Nanoda. It follows the text closely:
+where \texttt{Mono k N c} says that some set of $k$ positive integers has sum at most $N$ and all its elements have the same colour under $c$ as the sum. Here \texttt{k} is an arbitrary natural number with $k\ge5$, so the statement covers all infinitely many cases. The formal proofs were also accepted by the independent checker Nanoda. They follow the text closely:
 \begin{center}\small\begin{tabular}{ll@{\qquad}ll}\toprule
 Text&Lean&Text&Lean\\\midrule
-Lemma \ref{ex}&\texttt{Good.exchange}&Case 1&\texttt{Cfg.case1}\\
-Lemma \ref{list}&\texttt{Cfg.r\_k\_le}, \texttt{Cfg.tail}&Case 2&\texttt{Cfg.case2}\\
-Inequality \eqref{p}&\texttt{Cfg.pair\_or\_odd}&Section \ref{near}&\texttt{Cfg.final}\\
-Inequality \eqref{tau}&\texttt{Cfg.tau}&Theorem \ref{many}&\texttt{block\_colouring}\\\bottomrule
+Lemma \ref{ex}&\texttt{Good.exchange}&Section \ref{near}&\texttt{Cfg.final}\\
+Lemma \ref{list}&\texttt{Cfg.r\_k\_le}, \texttt{Cfg.tail}&Lemma \ref{fill}&\texttt{interval\_sum}\\
+Case 1&\texttt{Cfg.case1}&Section \ref{end}&\texttt{Cfg.classify}\\
+Case 2&\texttt{Cfg.case2}&Theorem \ref{opt}&\texttt{optimal\_colourings}\\
+Inequality \eqref{p}&\texttt{Cfg.pair\_or\_odd}&Theorem \ref{many}&\texttt{block\_colouring}\\
+Inequality \eqref{tau}&\texttt{Cfg.tau}&Corollary \ref{three}&\texttt{three\_colours\_exists}\\\bottomrule
 \end{tabular}\end{center}
 
-The repository also contains independent tests. An exhaustive search confirms $WS_k(2)=F(k)$ for $5\le k\le13$. The proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a solution, asserting each inequality on the way; it succeeded on more than two million random and near-extremal colourings for $5\le k\le30$. The colourings of Section \ref{low} were checked directly from the definition for many small parameters, and the numerical inequalities of Sections \ref{cases} and \ref{near} were checked exactly for $5\le k\le400$.
+The repository also contains independent tests. These concern only finitely many $k$ and are not part of the proof. An exhaustive search confirms $WS_k(2)=F(k)$ for $5\le k\le13$, and for $5\le k\le11$ it finds exactly one optimal colouring up to exchanging the colours, as Theorem \ref{opt} says. The upper bound proof was turned into a program that takes a colouring of $[1,F(k)]$ and returns a solution, asserting each inequality on the way; it succeeded on more than two million random and near-extremal colourings for $5\le k\le30$. The colourings of Section \ref{low} were checked directly from the definition for many small parameters, and the numerical inequalities of Sections \ref{cases} and \ref{near} were checked exactly for $5\le k\le400$.
 
-\section{Questions}
-\begin{question} Is the constant in Theorem \ref{many} best possible, that is, does $WS_k(n)\,k^{-(n+1)}$ tend to $\bigl(1-\frac1{2n}\bigr)^n$ as $k\to\infty$ for every fixed $n$?\end{question}
-This is trivial for $n=1$ and true for $n=2$ by Corollary \ref{cor}. For $n\ge3$ the best upper bounds known to us, those of \cite{Irving,Masbatin}, have order $k^{n+1}$ but a larger constant.
-\begin{question} What is $WS_k(3)$ for large $k$?\end{question}
-For $n=2$ the block colouring of Theorem \ref{many} is optimal from $k=19$ on. For smaller $k$ an additional block helps. It would be interesting to know whether the same happens for three colours.
-\begin{question} For $k\ge20$, which good colourings of $[1,WS_k(2)-1]$ are there besides the one with three blocks?\end{question}
+\section{Open questions}
+Theorems \ref{main} and \ref{opt} answer the question completely for two colours and $k\ge5$. For more colours the following problems are open, as far as we know.
+\begin{question} Is the constant in Theorem \ref{many} best possible for $n\ge3$, that is, does $WS_k(n)\,k^{-(n+1)}$ tend to $\bigl(1-\frac1{2n}\bigr)^n$ as $k\to\infty$ for every fixed $n$?\end{question}
+This is trivial for $n=1$, where $WS_k(1)=\frac{k(k+1)}2$, and it is true for $n=2$ by Corollary \ref{cor}. For $n\ge3$ the best upper bounds known to us, those of \cite{Irving,Masbatin}, have order $k^{n+1}$ but a larger constant.
+\begin{question} Is there a $k_0$ such that $WS_k(3)=\max a_3$ for all $k\ge k_0$, where the maximum is over all $s_1,s_2$ in Theorem \ref{many}?\end{question}
+For two colours the corresponding statement is true with $k_0=19$. For three colours $k_0$ would have to be at least $24$, because for $8\le k\le23$ the bound of \cite{ABRS} is larger than $\max a_3$ (checked by computer).
 
 \paragraph{Use of AI.} The theorems, proofs, programs and text were produced with substantial help from the AI system Claude (Anthropic). The author chose to pursue the problem and directed the work.
 
