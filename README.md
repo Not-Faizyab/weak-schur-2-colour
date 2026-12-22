@@ -83,6 +83,10 @@ g++ -O3 -march=native -o w2b w2b.cpp
 
 The theorem, proof, Lean code, programs and text were produced with substantial help from the AI system Claude (Anthropic). Syed Faizyab Mujtaba chose to pursue the problem and directed the work.
 
+## Licence
+
+The code, including the Lean proof, is under the [MIT licence](LICENSE). The paper (`paper.tex`, `paper.pdf`) is not covered by it; please cite or link to it instead of copying it.
+
 ## References
 
 - T. Ahmed, L. Boza, M. P. Revuelta, M. I. Sanz, [Exact values and lower bounds on the n-color weak Schur numbers for n = 2, 3](https://link.springer.com/article/10.1007/s11139-023-00760-y), *Ramanujan J.* 62 (2023), 347–363.
