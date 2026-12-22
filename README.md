@@ -7,12 +7,12 @@ Colour the integers 1, 2, …, N with two colours. How large must N be before so
 **Theorem.** For every k ≥ 5,
 
 ```math
-W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\{k-1,\ \max_{0\le s<k}\frac{s(k-2-2s)}{2}\right\}
+W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\lbrace k-1,\ \max_{0\le s\le k-1}\frac{s(k-2-2s)}{2}\right\rbrace
 ```
 
-| k | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 15 | 19 | 20 | 21 | 25 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| W(k) | 101 | 166 | 253 | 365 | 505 | 676 | 881 | 1123 | 2101 | 4105 | 4770 | 5511 | 9217 |
+| k | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 19 | 20 | 21 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W(k) | 101 | 166 | 253 | 365 | 505 | 676 | 881 | 4105 | 4770 | 5511 |
 
 - **5 ≤ k ≤ 19:** W(k) = (k³ + 4k² − 5k + 2)/2. This is the lower bound of [Ahmed, Boza, Revuelta and Sanz (2023)](https://link.springer.com/article/10.1007/s11139-023-00760-y), who proved equality for k = 6 and 7.
 - **k ≥ 20:** W(k) is strictly larger than that bound, and W(k) = (9/16)k³ + (11/16)k² + O(k).
