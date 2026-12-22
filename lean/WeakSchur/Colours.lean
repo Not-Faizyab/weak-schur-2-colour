@@ -1,6 +1,9 @@
-import WeakSchur.Lower
+import WeakSchur.Main
 
-/-! # Block colourings with more than two colours (Theorem 4 of the paper)
+/-! # More than two colours
+
+Block colourings (Theorem 4 of the paper) and the extension of a colouring by one more colour
+(Lemma 5 and Corollary 6).
 
 The colours are `0, 1, …, n`, so there are `n + 1` of them. Colour `i + 1` gets a small block of
 `s i` integers near `1` and a long block `[a i, a (i+1) - 1]`; colour `0` gets the rest below `a 0`. -/
@@ -227,66 +230,207 @@ theorem block_colouring (hk : 1 ≤ k) (hs : ∀ i, s i < k) :
 
 end
 
-/-- Corollary 5. Three colours: with two small blocks of size `⌊k/6⌋` the bound exceeds
-`(k^4 + 5 k^3 - 8 k + 4) / 2` for every `k ≥ 24`. -/
-theorem three_colours {k : ℕ} (hk : 24 ≤ k) :
-    k ^ 4 + 5 * k ^ 3 + 4 < 2 * start k 2 (fun _ => k / 6) 2 + 8 * k := by
-  set s := k / 6 with hs
-  obtain ⟨r, hr6, hr⟩ : ∃ r < 6, k = 6 * s + r := ⟨k % 6, Nat.mod_lt _ (by omega), by omega⟩
-  obtain ⟨t, ht⟩ : ∃ t, s = t + 4 := ⟨s - 4, by omega⟩
-  have e0 : pre (fun _ => s) 0 = 0 := by simp [pre]
-  have e1 : pre (fun _ => s) 1 = s := by simp [pre]
-  have e2 : pre (fun _ => s) 2 = 2 * s := by simp [pre]
-  obtain ⟨d, hd⟩ : ∃ d, k - s = d := ⟨_, rfl⟩
-  have hd' : d = 5 * s + r := by omega
-  simp only [start, e0, e1, e2, hd]
-  have h1 := two_tri k
-  have h2 := two_tri s
-  have h3 := two_tri' d
-  set A := k * (k + 1) / 2
-  set B := s * (s + 1) / 2
-  set C := d * (d - 1) / 2
-  have h4 : 2 * C + d = d * d := by
-    rw [h3]
-    obtain ⟨m, rfl⟩ : ∃ m, d = m + 1 := ⟨d - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]; ring
-  have key : 2 * (s * s + B + d * (s * 0 + B + d * (A + k * (2 * s)) + C) + C) + (d * d + d)
-      = 2 * (s * s) + s * (s + 1) + d * (s * (s + 1) + d * (k * (k + 1) + 4 * (k * s)) + d * d)
-        + d * d := by
-    rw [← h1, ← h2]; nlinarith
-  suffices k ^ 4 + 5 * k ^ 3 + 4 + (d * d + d) < 2 * (s * s) + s * (s + 1)
-      + d * (s * (s + 1) + d * (k * (k + 1) + 4 * (k * s)) + d * d) + d * d + 8 * k by omega
-  rw [hd', hr, ht]
-  -- in each residue class the difference is a polynomial in `t` with positive coefficients
-  interval_cases r
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2464 * t ^ 3 + 9992 * t ^ 2
-      + 13932 * t + 1324) (by omega)) ?_
-    ring
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2600 * t ^ 3 + 11274 * t ^ 2
-      + 17604 * t + 4208) (by omega)) ?_
-    ring
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2736 * t ^ 3 + 12614 * t ^ 2
-      + 21634 * t + 7578) (by omega)) ?_
-    ring
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 2872 * t ^ 3 + 14012 * t ^ 2
-      + 26034 * t + 11464) (by omega)) ?_
-    ring
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 3008 * t ^ 3 + 15468 * t ^ 2
-      + 30816 * t + 15896) (by omega)) ?_
-    ring
-  · refine Nat.lt_of_lt_of_eq (Nat.lt_add_of_pos_right (n := _) (k := 204 * t ^ 4 + 3144 * t ^ 3 + 16982 * t ^ 2
-      + 35992 * t + 20904) (by omega)) ?_
-    ring
+/-- **Extension lemma** (Lemma 5 of the paper, for two old colours). Let `χ` have no monochromatic
+solution up to `W - 1`, and let `ρ c` be a lower bound for the sums of `k - 1` distinct integers of
+colour `c` below `W`. With a third colour one reaches `k W + k(k-1)/2 + ρ true + ρ false - 1`. -/
+theorem extension {k W : ℕ} (hk : 2 ≤ k) (hW : 1 ≤ W) {χ : ℕ → Bool} (hχ : ¬ Mono k (W - 1) χ)
+    (ρ : Bool → ℕ) (hρ : ∀ c, ∀ S : Finset ℕ, S.card + 1 = k → (∀ x ∈ S, 1 ≤ x ∧ x < W ∧ χ x = c) →
+      ρ c ≤ ∑ x ∈ S, x) (hρW : ∀ c, ρ c ≤ k * W) :
+    ∃ χ' : ℕ → ℕ, (∀ x, χ' x ≤ 2) ∧
+      ¬ MonoC k (k * W + k * (k - 1) / 2 + ρ true + ρ false - 1) χ' := by
+  classical
+  set X := k * W + k * (k - 1) / 2 with hX
+  have hT := two_tri' k
+  have hWX : W ≤ X := (Nat.le_mul_of_pos_left W (by omega)).trans (Nat.le_add_right _ _)
+  -- the start of the new block of colour `c`
+  let st : Bool → ℕ := fun c => if c then X else X + ρ true
+  have hst : ∀ c, X ≤ st c := by intro c; cases c <;> simp [st]
+  refine ⟨fun x => if x < W then (if χ x then 1 else 0) else if x < X then 2
+    else if x < X + ρ true then 1 else 0, fun x => by simp only; split_ifs <;> omega, ?_⟩
+  rintro ⟨S, hc, h0, hN, hS⟩
+  have h1 : ∀ x ∈ S, 1 ≤ x := fun x hx => Nat.one_le_iff_ne_zero.2 fun h => h0 (h ▸ hx)
+  have hle : ∀ x ∈ S, x ≤ ∑ y ∈ S, y := fun x hx => single_le_sum (f := fun x => x) (by simp) hx
+  have hX1 : 1 ≤ X := by omega
+  set y := ∑ x ∈ S, x with hy
+  -- colour `2`: all summands are at least `W`
+  by_cases h2 : W ≤ y ∧ y < X
+  · have hall : ∀ x ∈ S, W ≤ x := by
+      intro x hx
+      have e := hS x hx
+      simp only [show ¬ y < W by omega, h2.2, ite_true, ite_false] at e
+      by_contra hc'
+      simp only [show x < W by omega, ite_true] at e
+      split_ifs at e; omega
+    have h3 := sum_ge k S W hc hall
+    have h4 : 2 * X = 2 * (k * W) + k * (k - 1) := by rw [hX, mul_add, hT]
+    nlinarith
+  -- an old colour `c`
+  obtain ⟨c, hyc, hxc⟩ : ∃ c : Bool, ((y < W ∧ χ y = c) ∨ (st c ≤ y ∧ y < st c + ρ c)) ∧
+      ∀ x ∈ S, (x < W ∧ χ x = c) ∨ st c ≤ x := by
+    by_cases hyW : y < W
+    · refine ⟨χ y, Or.inl ⟨hyW, rfl⟩, fun x hx => Or.inl ?_⟩
+      have hxW : x < W := (hle x hx).trans_lt hyW
+      have e := hS x hx
+      simp only [hyW, hxW, ite_true] at e
+      refine ⟨hxW, ?_⟩
+      revert e
+      cases χ x <;> cases χ y <;> simp
+    · have hyX : X ≤ y := by omega
+      by_cases hy1 : y < X + ρ true
+      · refine ⟨true, Or.inr ⟨by simpa [st] using hyX, by simpa [st] using hy1⟩, fun x hx => ?_⟩
+        have e := hS x hx
+        simp only [hyW, show ¬ y < X by omega, hy1, ite_true, ite_false] at e
+        by_cases hxW : x < W
+        · left; refine ⟨hxW, ?_⟩
+          simp only [hxW, ite_true] at e
+          by_contra hc'; simp [hc'] at e
+        · right
+          simp only [hxW, ite_false] at e
+          by_contra hc'
+          have : x < X := by simpa [st] using hc'
+          simp [this] at e
+      · refine ⟨false, Or.inr ⟨by simp only [st]; simp; omega, by simp only [st]; simp; omega⟩,
+          fun x hx => ?_⟩
+        have e := hS x hx
+        simp only [hyW, show ¬ y < X by omega, hy1, ite_false] at e
+        by_cases hxW : x < W
+        · left; refine ⟨hxW, ?_⟩
+          simp only [hxW, ite_true] at e
+          cases hh : χ x
+          · rfl
+          · simp [hh] at e
+        · right
+          simp only [hxW, ite_false] at e
+          by_contra hc'
+          have h5 : x < X + ρ true := by simpa [st] using hc'
+          by_cases h6 : x < X
+          · simp [h6] at e
+          · simp [h6, h5] at e
+  rcases hyc with ⟨hyW, hyc⟩ | ⟨hy1, hy2⟩
+  · -- the sum is old: contradiction to `hχ`
+    refine hχ ⟨S, hc, h0, by omega, fun x hx => ?_⟩
+    rcases hxc x hx with h | h
+    · rw [h.2, ← hyc]
+    · have := hst c; have := hle x hx; omega
+  · -- the sum is new
+    by_cases hnew : ∃ x ∈ S, st c ≤ x
+    · obtain ⟨x, hx, hxs⟩ := hnew
+      have h3 := add_sum_erase S (fun x => x) hx
+      have hcard : (S.erase x).card + 1 = k := by rw [card_erase_of_mem hx, hc]; omega
+      by_cases hnew2 : ∃ z ∈ S.erase x, st c ≤ z
+      · obtain ⟨z, hz, hzs⟩ := hnew2
+        have h4 : z ≤ ∑ x ∈ S.erase x, x := single_le_sum (f := fun x => x) (by simp) hz
+        have := hst c
+        have := hρW c
+        omega
+      · push Not at hnew2
+        have h4 := hρ c (S.erase x) hcard (fun z hz => by
+          rcases hxc z (mem_of_mem_erase hz) with h | h
+          · exact ⟨h1 z (mem_of_mem_erase hz), h⟩
+          · exact absurd h (by have := hnew2 z hz; omega))
+        omega
+    · push Not at hnew
+      -- all summands are old, so the sum is too small
+      have h3 : ∑ x ∈ S, x ≤ S.card * W := by
+        rw [← smul_eq_mul]
+        refine sum_le_card_nsmul _ _ _ fun x hx => ?_
+        rcases hxc x hx with h | h
+        · exact h.1.le
+        · exact absurd h (by have := hnew x hx; omega)
+      rw [hc] at h3
+      have := hst c
+      have : 0 < k * (k - 1) := Nat.mul_pos (by omega) (by omega)
+      omega
 
-/-- For every `k ≥ 24` there is a 3-colouring without a monochromatic solution that reaches beyond
-the bound `(k^4 + 5 k^3 - 8 k + 4) / 2` of Ahmed, Boza, Revuelta and Sanz. -/
-theorem three_colours_exists {k : ℕ} (hk : 24 ≤ k) :
-    ∃ N, k ^ 4 + 5 * k ^ 3 + 4 < 2 * (N + 1) + 8 * k ∧
-      ∃ χ : ℕ → ℕ, (∀ x, 1 ≤ x → χ x ≤ 2) ∧ ¬ MonoC k N χ := by
-  refine ⟨start k 2 (fun _ => k / 6) 2 - 1, ?_, block_colouring (by omega) fun _ => by omega⟩
-  have := three_colours hk
-  have h := pre_lt_start (k := k) (n := 2) (s := fun _ => k / 6) (by omega) (fun _ => by omega) 2
+/-- **Corollary 6.** For `k ≥ 19` three colours reach `(k+1) F k + k(k-1)/2 - 2k`. -/
+theorem three_colours {k : ℕ} (hk : 19 ≤ k) : ∃ N, N + 2 * k = (k + 1) * F k + k * (k - 1) / 2 ∧
+    ∃ χ : ℕ → ℕ, (∀ x, χ x ≤ 2) ∧ ¬ MonoC k N χ := by
+  obtain ⟨s, hs1, hs2⟩ : ∃ s, 4 * s ≤ k ∧ k ≤ 4 * s + 4 := ⟨k / 4, by omega, by omega⟩
+  have hs : s < k := by omega
+  have hF := (F_eq_G_iff hk hs).2 ⟨hs1, hs2⟩
+  have hnot := three_blocks hs
+  set τ := k * (k + 1) / 2 + k * s with hτ
+  rw [← hF] at hnot
+  have hTk := two_tri k
+  have hτs : s ≤ τ := (Nat.le_mul_of_pos_left s (by omega : 0 < k)).trans (Nat.le_add_left _ _)
+  obtain ⟨m, hm⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+  -- the least sums of `k - 1` blue and of `k - 1` red integers
+  set ρ₁ := m * (s + 1) + m * (m - 1) / 2 with hρ₁
+  set ρ₀ := s * 0 + s * (s + 1) / 2 + (m - s) * τ + (m - s) * (m - s - 1) / 2 with hρ₀
+  have e1 := two_tri' m
+  have e2 := two_tri s
+  have e3 := two_tri' (m - s)
+  have e4 := two_tri' (k - s)
+  have e5 := two_tri' k
+  obtain ⟨t, ht⟩ : ∃ t, m = s + t + 1 := ⟨m - s - 1, by omega⟩
+  have f1 : m - s = t + 1 := by omega
+  have f2 : k - s = t + 2 := by omega
+  have f3 : k - s - 1 = t + 1 := by omega
+  have f4 : t + 1 - 1 = t := by omega
+  have f5 : m - 1 = s + t := by omega
+  have f6 : k - 1 = s + t + 1 := by omega
+  -- `ρ₁ + ρ₀ = F k - 2 k + 1`
+  have hsum : ρ₁ + ρ₀ + 2 * k = F k + 1 := by
+    rw [hF]
+    unfold G
+    rw [← hτ, hρ₁, hρ₀, f1, f2, f4, f5]
+    rw [f1, f4] at e3
+    rw [f2] at e4
+    rw [f5] at e1
+    rw [show t + 2 - 1 = t + 1 by omega] at e4 ⊢
+    zify at *
+    nlinarith
+  obtain ⟨χ', h1, h2⟩ := extension (by omega : 2 ≤ k) (by have := hsum; omega) hnot
+    (fun c => if c then ρ₁ else ρ₀) (by
+      intro c S hc hS
+      cases c
+      · simp only [Bool.false_eq_true, ite_false]
+        refine block_sum_ge (k := m) (s := s) (p := 0) (a := τ) (by omega) (by omega) S (by omega) ?_
+        intro x hx
+        obtain ⟨g1, -, g3⟩ := hS x hx
+        rw [decide_eq_false_iff_not] at g3
+        omega
+      · simp only [ite_true]
+        have g := sum_ge m S (s + 1) (by omega) (fun x hx => by
+          have := (hS x hx).2.2
+          rw [decide_eq_true_eq] at this; omega)
+        have : 2 * ρ₁ = 2 * m * (s + 1) + m * (m - 1) := by rw [hρ₁, mul_add, e1]; ring
+        omega) (by
+      intro c
+      have : F k ≤ k * F k := Nat.le_mul_of_pos_left _ (by omega)
+      cases c <;> simp <;> omega)
+  refine ⟨_, ?_, χ', h1, h2⟩
+  simp only [ite_true, Bool.false_eq_true, ite_false]
+  have : (k + 1) * F k = k * F k + F k := by ring
+  have hF1 : 0 < k * F k := Nat.mul_pos (by omega) (by omega)
   omega
+
+/-- For every `k ≥ 20` this is more than the bound `(k^4 + 5 k^3 - 8 k + 4) / 2` of Ahmed, Boza,
+Revuelta and Sanz. -/
+theorem three_colours_exists {k : ℕ} (hk : 20 ≤ k) :
+    ∃ N, k ^ 4 + 5 * k ^ 3 + 4 < 2 * (N + 1) + 8 * k ∧
+      ∃ χ : ℕ → ℕ, (∀ x, χ x ≤ 2) ∧ ¬ MonoC k N χ := by
+  obtain ⟨N, h1, h2⟩ := three_colours (show 19 ≤ k by omega)
+  refine ⟨N, ?_, h2⟩
+  have h3 := F_large (show 19 ≤ k by omega)
+  have h4 : (if k % 4 = 2 then (0 : ℤ) else if k % 4 = 0 then 4 else 1) ≤ 4 := by
+    split_ifs <;> norm_num
+  have h5 := two_tri' k
+  have zk : (20 : ℤ) ≤ k := by exact_mod_cast hk
+  have h6 : (N + 2 * k : ℤ) = (k + 1) * F k + (k * (k - 1) / 2 : ℕ) := by exact_mod_cast h1
+  have h7 : (2 * (k * (k - 1) / 2 : ℕ) : ℤ) = k * (k - 1) := by
+    have : ((k * (k - 1) : ℕ) : ℤ) = k * (k - 1) := by
+      push_cast [Nat.cast_sub (show 1 ≤ k by omega)]; ring
+    rw [← this]; exact_mod_cast h5
+  -- `16 F ≥ 8 (k³ + 4k² - 5k + 2) + 16 (k - 1)`
+  have h8 : (8 * (k ^ 3 + 4 * k ^ 2 - 5 * k + 2) + 16 * (k - 1) : ℤ) ≤ 16 * F k := by
+    have h9 : (16 : ℤ) * (k - 1) + 16 ≤ (k - 2) ^ 2 - 4 := by nlinarith
+    have h10 := mul_le_mul_of_nonneg_left h9 (show (0 : ℤ) ≤ k - 1 by linarith)
+    have h11 := mul_le_mul_of_nonneg_left h4 (show (0 : ℤ) ≤ k - 1 by linarith)
+    nlinarith
+  have h12 := mul_le_mul_of_nonneg_left h8 (show (0 : ℤ) ≤ k + 1 by linarith)
+  zify
+  nlinarith
 
 /-- For two colours the bound is `G_s`. -/
 example : start 20 1 (fun _ => 4) 1 = 4770 := by decide
@@ -295,4 +439,6 @@ example : start 24 2 (fun i => if i = 0 then 3 else 4) 2 = 201092 := by decide
 end WeakSchur
 
 #print axioms WeakSchur.block_colouring
+#print axioms WeakSchur.extension
+#print axioms WeakSchur.three_colours
 #print axioms WeakSchur.three_colours_exists

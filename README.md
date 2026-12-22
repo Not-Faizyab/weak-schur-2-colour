@@ -19,7 +19,7 @@ W(k)=\frac{k(k^2+2k-1)}{2}+(k-1)\max\left\lbrace k-1,\ \max_{0\le s\le k-1}\frac
 
 **Optimal colourings.** The theorem also comes with a complete list of the best colourings, those of 1, …, W(k) − 1 without a solution. Up to swapping the colours there is exactly one for 5 ≤ k ≤ 18, two for k = 19, and for k ≥ 20 one, or two if k is divisible by 4.
 
-**More colours.** For n colours, a similar block colouring gives WS_k(n) ≥ (1 − 1/(2n))ⁿ kⁿ⁺¹ (1 + o(1)). The best constant I found in the literature is 1/2. For three colours it beats the 2023 bound for every k ≥ 24; for example WS_24(3) ≥ 201092, compared with 200354. For two colours the constant 9/16 is best possible, by the theorem.
+**More colours.** For n colours, a similar block colouring gives WS_k(n) ≥ (1 − 1/(2n))ⁿ kⁿ⁺¹ (1 + o(1)). The best constant I found in the literature is 1/2. For two colours the constant 9/16 is best possible, by the theorem. Extending an optimal 2-colouring by a third colour also gives WS_k(3) ≥ (k + 1) W(k) + (k² − 5k + 2)/2 for k ≥ 19, which beats the 2023 bound for three colours for every k ≥ 20. For example WS_20(3) ≥ 100321, compared with 99922.
 
 **Status:** the proofs are verified in Lean 4 but have not been peer reviewed. I know of no earlier proof. If you do, please open an issue.
 
@@ -58,7 +58,7 @@ The build ends by printing the axioms used. To be sure that the right statement 
 | `two_colour_weak_schur_small` | the closed form for 5 ≤ k ≤ 19 |
 | `F_large` | the closed form for k ≥ 19 |
 | `block_colouring` (in [`Colours.lean`](lean/WeakSchur/Colours.lean)) | the block colourings for any number of colours |
-| `three_colours_exists` (same file) | the better three-colour bound for every k ≥ 24 |
+| `extension`, `three_colours`, `three_colours_exists` (same file) | extending a 2-colouring by a third colour, and the better three-colour bound for every k ≥ 20 |
 
 The proofs were also accepted by the independent checker [Nanoda](https://github.com/ammkrn/nanoda_lib).
 
@@ -68,7 +68,7 @@ These are extra tests for finitely many k. The proof covers all k ≥ 5 and does
 
 ```bash
 python3 lower.py              # extremal colourings, checked from the definition
-python3 more_colours.py       # block colourings with 3 to 5 colours, and the comparison for 3 colours
+python3 more_colours.py       # colourings with 3 to 5 colours, and the comparison for 3 colours
 python3 check_paper.py        # the inequalities of the main proof, exactly, for k = 5..400
 python3 test_random.py 12 10  # the proof as a program, on random colourings (k = 12, 10 seconds)
 ```
